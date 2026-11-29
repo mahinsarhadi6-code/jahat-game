@@ -1,1 +1,205 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گنجینه سرزمین جهت‌ها</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(135deg,#d9f3ff,#fff1ce);color:#26364b;text-align:center;padding:15px}
+header,.panel{background:white;border-radius:22px;padding:18px;margin:12px auto;max-width:700px;box-shadow:0 5px 18px #7895aa35}
+h1{color:#176b87;font-size:26px}
+h2{color:#277d73}
+.teacher{color:#7351a1;line-height:2;font-weight:bold}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.stat{background:#e5f5ff;padding:10px 15px;border-radius:13px;font-weight:bold}
+button{border:0;border-radius:14px;padding:13px 18px;margin:6px;font-size:16px;font-weight:bold;cursor:pointer;background:#2386a5;color:white}
+button:hover{filter:brightness(.94)}
+.answer{display:block;width:100%;background:#edf6fb;color:#23445b;border:2px solid #c5e1ed}
+.answer:active{background:#c9f0dc}
+#question{font-size:21px;line-height:2;margin:20px 0}
+#feedback{font-size:18px;font-weight:bold;min-height:35px}
+#progress{height:13px;background:#e4e9ef;border-radius:20px;overflow:hidden;margin:15px}
+#bar{height:100%;width:0;background:#26a77b;transition:.3s}
+.hidden{display:none}
+#map{font-size:55px;line-height:1.8}
+footer{padding:20px;color:#657789}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧭 گنجینه سرزمین جهت‌ها 🗺️</h1>
+<div class="teacher">
+آموزگار: مهین سرحدی<br>
+آموزگار پایه چهارم<br>
+دبستان علی دهقانیان
+</div>
+<p>به سرزمین شگفت‌انگیز جهت‌ها خوش آمدی!</p>
+</header>
+
+<div class="panel">
+<div class="stats">
+<div class="stat">⭐ امتیاز: <span id="score">۰</span></div>
+<div class="stat">❤️ فرصت: <span id="lives">۳</span></div>
+<div class="stat">🏅 مرحله: <span id="stage">۱</span> از ۵</div>
+</div>
+<div id="progress"><div id="bar"></div></div>
+<div id="map">🧭</div>
+<h2 id="stageTitle">مرحله اول: جهت‌های اصلی</h2>
+<p id="intro">برای پیدا کردن گنج، به پرسش‌ها پاسخ بده!</p>
+<div id="game">
+<div id="question">آماده‌ای ماجراجویی را شروع کنیم؟</div>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button id="hint" onclick="showHint()">💡 راهنمایی</button>
+<button id="start" onclick="startGame()">شروع بازی 🚀</button>
+</div>
+<div id="end" class="hidden">
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<div style="font-size:65px">🏆🎖️🎉</div>
+<button onclick="restart()">بازی دوباره 🔄</button>
+</div>
+</div>
+
+<footer>با آرزوی موفقیت برای کاوشگران کوچک سرزمین ایران 🌷</footer>
+
+<script>
+const stages=[
+{title:"مرحله اول: جهت‌های اصلی",map:"🧭",questions:[
+["چهار جهت اصلی کدام‌اند؟",["شمال، جنوب، شرق، غرب","بالا، پایین، چپ، راست","شمال، بالا، شرق، پایین"],0,"چهار جهت اصلی را به خاطر بیاور."],
+["خورشید از کدام جهت طلوع می‌کند؟",["غرب","شرق","شمال"],1,"صبح هنگام طلوع خورشید را به یاد بیاور."],
+["خورشید در کدام جهت غروب می‌کند؟",["شرق","شمال","غرب"],2,"غروب خورشید را به یاد بیاور."],
+["اگر رو به شمال بایستی، جنوب پشت سر توست یا روبه‌رو؟",["پشت سر","روبرو","سمت راست"],0,"شمال و جنوب روبه‌روی هم هستند."],
+["اگر رو به شمال بایستی، شرق در کدام سمت توست؟",["چپ","راست","پشت سر"],1,"جهت طلوع خورشید سمت راست توست."],
+["کدام دو جهت روبه‌روی هم هستند؟",["شمال و جنوب","شمال و شرق","غرب و شمال"],0,"دو جهت مخالف را پیدا کن."]
+]},
+{title:"مرحله دوم: قطب‌نما",map:"🧭",questions:[
+["قطب‌نما برای چه کاری استفاده می‌شود؟",["اندازه‌گیری دما","پیدا کردن جهت‌ها","اندازه‌گیری وزن"],1,"قطب‌نما وسیله‌ای برای جهت‌یابی است."],
+["عقربه قطب‌نما معمولاً کدام جهت را نشان می‌دهد؟",["شمال","جنوب","شرق"],0,"سر عقربه مغناطیسی به سمت شمال است."],
+["قطب‌نما بیشتر در کجا به ما کمک می‌کند؟",["هنگام جهت‌یابی در طبیعت","هنگام آشپزی","هنگام نقاشی"],0,"وقتی مسیر را گم می‌کنیم، جهت‌یابی مهم است."],
+["نام وسیله جهت‌یابی چیست؟",["دماسنج","خط‌کش","قطب‌نما"],2,"این وسیله عقربه دارد."],
+["اگر قطب‌نما همراه داشته باشیم چه چیزی را راحت‌تر پیدا می‌کنیم؟",["جهت شمال","رنگ درختان","تعداد ابرها"],0,"قطب‌نما جهت‌ها را نشان می‌دهد."],
+["آیا قطب‌نما در جهت‌یابی طبیعت‌گردان مفید است؟",["بله","خیر","فقط شب‌ها"],0,"جهت‌یابی در طبیعت بسیار مهم است."]
+]},
+{title:"مرحله سوم: جهت‌های فرعی",map:"🌐",questions:[
+["جهت بین شمال و شرق چیست؟",["شمال غربی","شمال شرقی","جنوب شرقی"],1,"این جهت بین دو جهت شمال و شرق قرار دارد."],
+["جهت بین جنوب و شرق چیست؟",["جنوب شرقی","شمال شرقی","جنوب غربی"],0,"بین جنوب و شرق قرار گرفته است."],
+["جهت بین جنوب و غرب چیست؟",["شمال غربی","جنوب شرقی","جنوب غربی"],2,"بین جنوب و غرب قرار دارد."],
+["جهت بین شمال و غرب چیست؟",["شمال غربی","شمال شرقی","جنوب غربی"],0,"بین شمال و غرب قرار دارد."],
+["چند جهت فرعی اصلی در کنار جهت‌های اصلی می‌آموزیم؟",["دو","چهار","شش"],1,"شمال شرقی، شمال غربی، جنوب شرقی و جنوب غربی."],
+["شمال شرقی بین کدام دو جهت قرار دارد؟",["شمال و شرق","جنوب و شرق","شمال و غرب"],0,"نام این جهت خودش راهنمای توست."]
+]},
+{title:"مرحله چهارم: نقشه‌خوانی",map:"🗺️",questions:[
+["نقشه چیست؟",["تصویر کوچک‌شده یک مکان از بالا","عکس یک حیوان","یک داستان"],0,"نقشه تصویر ساده‌شده مکان‌هاست."],
+["در بیشتر نقشه‌ها بالای نقشه کدام جهت است؟",["جنوب","شمال","شرق"],1,"در نقشه‌های معمول، شمال در بالاست."],
+["برای فهمیدن معنی علامت‌های نقشه چه چیزی کمک می‌کند؟",["راهنمای نقشه","قطب‌نما به تنهایی","ساعت"],0,"راهنمای نقشه معنی نشانه‌ها را توضیح می‌دهد."],
+["اگر مدرسه در شمال خانه باشد، خانه در کدام جهت مدرسه است؟",["شمال","جنوب","شرق"],1,"دو مکان نسبت به هم جهت مخالف دارند."],
+["نقشه به ما در چه کاری کمک می‌کند؟",["پیدا کردن مکان‌ها","پختن غذا","اندازه‌گیری دما"],0,"با نقشه مکان‌ها و مسیرها را پیدا می‌کنیم."],
+["در نقشه معمولی، سمت راست کدام جهت است؟",["شرق","غرب","جنوب"],0,"وقتی شمال بالا باشد، شرق سمت راست است."]
+]},
+{title:"مرحله پنجم: مأموریت گنج",map:"💎",questions:[
+["برای رفتن به شرق، خورشید صبح از کدام سمت طلوع می‌کند؟",["شرق","غرب","جنوب"],0,"خورشید از شرق طلوع می‌کند."],
+["اگر رو به جنوب بایستی، غرب در کدام سمت توست؟",["راست","چپ","پشت سر"],0,"وقتی رو به جنوب هستی، غرب سمت راست توست."],
+["جهت مخالف شمال شرقی کدام است؟",["جنوب غربی","شمال غربی","جنوب شرقی"],0,"جهت مخالف، دو بخش نام را برعکس می‌کند."],
+["اگر از خانه به سمت غرب بروی، به کدام سمت حرکت کرده‌ای؟",["سمت طلوع خورشید","سمت غروب خورشید","سمت شمال"],1,"خورشید در غرب غروب می‌کند."],
+["برای پیدا کردن مسیر در یک شهر ناآشنا چه چیزی مفید است؟",["نقشه شهر","دفتر نقاشی","دماسنج"],0,"نقشه راه‌ها و مکان‌ها را نشان می‌دهد."],
+["آفرین! برای جهت‌یابی دقیق‌تر از کدام وسیله استفاده می‌کنی؟",["قطب‌نما","قاشق","مداد"],0,"قطب‌نما وسیله اصلی جهت‌یابی است."]
+]}
+];
+
+let stage=0,index=0,score=0,lives=3,locked=false;
+const fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function startGame(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("end").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+showQuestion();
+}
+function showQuestion(){
+locked=false;
+let s=stages[stage],q=s.questions[index];
+document.getElementById("stageTitle").textContent=s.title;
+document.getElementById("map").textContent=s.map;
+document.getElementById("stage").textContent=fa(stage+1);
+document.getElementById("question").textContent=(index+1)+". "+q[0];
+document.getElementById("feedback").textContent="";
+document.getElementById("answers").innerHTML="";
+document.getElementById("hint").disabled=false;
+q[1].forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=a;
+b.onclick=()=>answer(i,b);
+document.getElementById("answers").appendChild(b);
+});
+document.getElementById("bar").style.width=((stage*6+index)/30*100)+"%";
+document.getElementById("score").textContent=fa(score);
+document.getElementById("lives").textContent=fa(lives);
+}
+function answer(n,btn){
+if(locked)return;
+locked=true;
+let q=stages[stage].questions[index];
+let buttons=document.querySelectorAll(".answer");
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===q[2])b.style.background="#a8e8c0";
+});
+if(n===q[2]){
+score+=10;
+document.getElementById("feedback").textContent="آفرین! پاسخ درست بود ⭐";
+}else{
+lives--;
+btn.style.background="#ffc5c5";
+document.getElementById("feedback").textContent="اشکالی ندارد! پاسخ درست: "+q[1][q[2]];
+}
+document.getElementById("score").textContent=fa(score);
+document.getElementById("lives").textContent=fa(lives);
+document.getElementById("hint").disabled=true;
+let next=document.createElement("button");
+next.textContent="سؤال بعدی ➜";
+next.onclick=advance;
+document.getElementById("answers").appendChild(next);
+if(lives<=0)next.textContent="دیدن نتیجه";
+}
+function advance(){
+if(lives<=0){finish(false);return}
+index++;
+if(index>=6){
+stage++;index=0;
+if(stage>=5){finish(true);return}
+document.getElementById("feedback").textContent="مرحله را با موفقیت گذراندی! 🎉";
+}
+showQuestion();
+}
+function showHint(){
+let q=stages[stage].questions[index];
+document.getElementById("feedback").textContent="💡 "+q[3];
+}
+function finish(win){
+document.getElementById("game").classList.add("hidden");
+document.getElementById("end").classList.remove("hidden");
+document.getElementById("bar").style.width="100%";
+document.getElementById("resultTitle").textContent=win?"🎉 تبریک! گنج را پیدا کردی!":"🌱 تلاش خوبی کردی!";
+document.getElementById("resultText").textContent="امتیاز تو: "+fa(score)+" از ۳۰۰ | پاسخ‌های درست را تمرین کن و دوباره تلاش کن.";
+}
+function restart(){
+stage=0;index=0;score=0;lives=3;
+document.getElementById("start").classList.remove("hidden");
+document.getElementById("game").classList.remove("hidden");
+document.getElementById("end").classList.add("hidden");
+document.getElementById("question").textContent="آماده‌ای ماجراجویی را شروع کنیم؟";
+document.getElementById("answers").innerHTML="";
+document.getElementById("feedback").textContent="";
+document.getElementById("bar").style.width="0";
+document.getElementById("score").textContent="۰";
+document.getElementById("lives").textContent="۳";
+document.getElementById("stage").textContent="۱";
+}
+</script>
+</body>
+</html>
