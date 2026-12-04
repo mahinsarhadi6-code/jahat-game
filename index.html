@@ -1,369 +1,212 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مأموریت نجات سرزمین واژه‌ها</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:linear-gradient(135deg,#dff7ff,#fff1ce);
-  color:#26344a;
-  text-align:center;
+ margin:0;padding:15px;
+ font-family:Tahoma,sans-serif;
+ text-align:center;
+ color:#26344a;
+ background:linear-gradient(135deg,#d9f4ff,#fff0cf);
 }
 header{
-  background:linear-gradient(120deg,#4169e1,#7952b5);
-  color:white;
-  padding:22px 12px;
-  border-radius:0 0 28px 28px;
+ background:#5944a5;color:white;
+ padding:22px 10px;border-radius:22px;
 }
-h1{font-size:25px;margin:5px}
-.info{font-size:14px;line-height:2}
-.container{max-width:760px;margin:20px auto;padding:12px}
+h1{font-size:23px}
+.info{line-height:2;font-size:14px}
+.container{max-width:650px;margin:auto}
 .card{
-  background:white;
-  padding:22px;
-  margin:15px 0;
-  border-radius:22px;
-  box-shadow:0 5px 16px #00000014;
+ background:white;padding:20px;margin:18px 0;
+ border-radius:20px;box-shadow:0 4px 15px #0001;
 }
-h2{color:#5943a5}
+.lesson{
+ display:block;width:100%;margin:12px 0;
+ background:#eee9ff;color:#45318d;
+ border:2px solid #d5c9ff;font-weight:bold;
+}
 button{
-  font-family:inherit;
-  font-size:16px;
-  border:0;
-  border-radius:14px;
-  padding:13px 20px;
-  margin:7px;
-  cursor:pointer;
-  background:#4778e8;
-  color:white;
+ padding:13px 18px;border:0;border-radius:13px;
+ font-family:inherit;font-size:16px;cursor:pointer;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
 .option{
-  display:block;
-  width:100%;
-  background:#edf2ff;
-  color:#273653;
-  border:2px solid #d5def8;
-  margin:10px 0;
-  text-align:right;
+ display:block;width:100%;margin:10px 0;
+ background:#edf2ff;color:#273653;
+ border:2px solid #d5def8;text-align:right;
 }
-.option.correct{background:#d6f8df;border-color:#27ae60;color:#176b35}
-.option.wrong{background:#ffe0e0;border-color:#e34b4b;color:#a32222}
-.message{font-weight:bold;min-height:30px;margin:12px}
-.progress{
-  height:13px;background:#e5e5e5;border-radius:20px;overflow:hidden;
-}
-.bar{height:100%;width:0;background:#24b36b;transition:.3s}
-.stage{
-  background:#f0edff;
-  border-radius:15px;
-  padding:14px;
-  margin:10px 0;
-}
-.locked{opacity:.45}
-.small{font-size:13px;color:#667}
-#nextBtn{background:#159c62}
-#startBtn{background:#e58a20}
-#map{display:none}
-#quiz{display:none}
-#finish{display:none}
+.option.correct{background:#d7f8df;color:#176b35}
+.option.wrong{background:#ffe0e0;color:#a32222}
+#quiz,#finish{display:none}
+#message{font-weight:bold;min-height:35px;line-height:1.9}
+#next{background:#159c62;color:white;display:none}
+#home{background:#e58a20;color:white}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🗺️ مأموریت نجات سرزمین واژه‌ها</h1>
-  <div class="info">
-    بازی آموزشی فارسی پایه چهارم دبستان<br>
-    آموزگار: مهین سرحدی<br>
-    مدرسه: علی دهقانیان
-  </div>
+<h1>🗺️ مأموریت نجات سرزمین واژه‌ها</h1>
+<div class="info">
+بازی آموزشی فارسی پایه چهارم دبستان<br>
+آموزگار: مهین سرحدی<br>
+مدرسه: علی دهقانیان
+</div>
 </header>
 
 <div class="container">
 
-  <section id="welcome" class="card">
-    <h2>🌟 سلام قهرمان واژه‌ها!</h2>
-    <p>
-      سرزمین واژه‌ها به کمک تو نیاز دارد.
-      باید به چهار سرزمین سفر کنی و با پاسخ درست به پرسش‌ها،
-      آن‌ها را نجات بدهی.
-    </p>
-    <p>برای باز شدن هر مرحله، باید مرحله قبلی را با موفقیت بگذرانی.</p>
-    <button id="startBtn" onclick="showMap()">🚀 شروع مأموریت</button>
-  </section>
+<section id="map" class="card">
+<h2>🌟 سلام قهرمان واژه‌ها!</h2>
+<p>به چهار سرزمین سفر کن و با پاسخ درست به پرسش‌ها، آن‌ها را نجات بده.</p>
+<h3>🧭 انتخاب مرحله</h3>
+<div id="lessons"></div>
+</section>
 
-  <section id="map" class="card">
-    <h2>🧭 نقشه سرزمین واژه‌ها</h2>
-    <div class="progress"><div id="bar" class="bar"></div></div>
-    <p id="progressText" class="small"></p>
-    <div id="stages"></div>
-  </section>
+<section id="quiz" class="card">
+<h2 id="lessonTitle"></h2>
+<p id="number"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="message"></p>
+<button id="next" onclick="nextQuestion()">ادامه ➜</button>
+<button onclick="goHome()" id="home">بازگشت به نقشه</button>
+</section>
 
-  <section id="quiz" class="card">
-    <div id="stageTitle"></div>
-    <div class="progress"><div id="quizBar" class="bar"></div></div>
-    <p id="questionCount" class="small"></p>
-    <h2 id="question"></h2>
-    <div id="options"></div>
-    <div id="message" class="message"></div>
-    <button id="nextBtn" style="display:none" onclick="nextQuestion()">ادامه ➜</button>
-    <button onclick="showMap()">بازگشت به نقشه</button>
-  </section>
-
-  <section id="finish" class="card">
-    <h2>🏆 آفرین قهرمان!</h2>
-    <p>تو همه مرحله‌های مأموریت را با موفقیت پشت سر گذاشتی.</p>
-    <p>سرزمین واژه‌ها نجات پیدا کرد! 🎉</p>
-    <p>از تلاش و دانایی تو سپاسگزاریم.</p>
-    <p><strong>آموزگار: مهین سرحدی</strong></p>
-  </section>
+<section id="finish" class="card">
+<h2>🏆 آفرین قهرمان!</h2>
+<p>تو همه پرسش‌های این مرحله را درست پاسخ دادی.</p>
+<p>سرزمین واژه‌ها نجات پیدا کرد! 🎉</p>
+<button onclick="goHome()" id="home">بازگشت به نقشه</button>
+</section>
 
 </div>
 
 <script>
-const lessons = [
- {
-  title:"🐦 درس اول: کوچ پرستوها",
-  questions:[
-   {
-    q:"پرستوها در فصل سرد معمولاً چه می‌کنند؟",
-    a:["به مناطق گرم‌تر کوچ می‌کنند","به خواب زمستانی می‌روند","در آب زندگی می‌کنند","لانه خود را رها نمی‌کنند"],
-    c:0
-   },
-   {
-    q:"مخالف واژهٔ «گرم» کدام است؟",
-    a:["روشن","سرد","زیبا","بزرگ"],
-    c:1
-   },
-   {
-    q:"کدام واژه نام یک پرنده است؟",
-    a:["پرستو","درخت","ابر","چشمه"],
-    c:0
-   }
-  ]
- },
- {
-  title:"🌺 درس دوم: آفریدگار زیبایی",
-  questions:[
-   {
-    q:"آفریدگار زیبایی‌ها به چه معناست؟",
-    a:["آفریننده زیبایی‌ها","تماشاگر طبیعت","دوستدار بازی","سازنده خانه"],
-    c:0
-   },
-   {
-    q:"کدام مورد از زیبایی‌های طبیعت است؟",
-    a:["آلودگی هوا","گل‌های رنگارنگ","زباله","دود کارخانه"],
-    c:1
-   },
-   {
-    q:"هم‌معنی واژهٔ «زیبا» کدام است؟",
-    a:["قشنگ","زشت","تاریک","دور"],
-    c:0
-   }
-  ]
- },
- {
-  title:"🦊 درس سوم: روباه و زاغ",
-  questions:[
-   {
-    q:"در داستان روباه و زاغ، زاغ چه چیزی در دهان داشت؟",
-    a:["پنیر","سیب","نان","گردو"],
-    c:0
-   },
-   {
-    q:"روباه با چه روشی زاغ را فریب داد؟",
-    a:["با تعریف و تمجید","با دعوا","با پنهان شدن","با فرار کردن"],
-    c:0
-   },
-   {
-    q:"پیام داستان روباه و زاغ چیست؟",
-    a:["نباید فریب چاپلوسی را بخوریم","همیشه عجله کنیم","با غریبه‌ها دعوا کنیم","هرگز آواز نخوانیم"],
-    c:0
-   }
-  ]
- },
- {
-  title:"🦁 درس چهارم: قوی‌ترین حیوان جنگل",
-  questions:[
-   {
-    q:"کدام ویژگی به قدرت واقعی کمک می‌کند؟",
-    a:["فقط زور بازو","فکر و خرد","خودخواهی","تنهایی"],
-    c:1
-   },
-   {
-    q:"مخالف واژهٔ «قوی» کدام است؟",
-    a:["نیرومند","ضعیف","توانا","محکم"],
-    c:1
-   },
-   {
-    q:"کدام رفتار نشانهٔ همکاری است؟",
-    a:["کمک به دوستان","آزار دیگران","خودخواهی","مسخره کردن"],
-    c:0
-   }
-  ]
- }
+const lessons=[
+{
+title:"🐦 کوچ پرستوها",
+questions:[
+{q:"پرستوها در فصل سرد چه می‌کنند؟",a:["به مناطق گرم‌تر کوچ می‌کنند","به خواب زمستانی می‌روند","در آب زندگی می‌کنند","لانه نمی‌سازند"],c:0},
+{q:"مخالف واژه گرم چیست؟",a:["روشن","سرد","زیبا","بزرگ"],c:1},
+{q:"کدام واژه نام یک پرنده است؟",a:["پرستو","درخت","ابر","چشمه"],c:0}
+]},
+{
+title:"🌺 آفریدگار زیبایی",
+questions:[
+{q:"آفریدگار زیبایی‌ها به چه معناست؟",a:["آفریننده زیبایی‌ها","تماشاگر طبیعت","دوستدار بازی","سازنده خانه"],c:0},
+{q:"کدام مورد از زیبایی‌های طبیعت است؟",a:["آلودگی هوا","گل‌های رنگارنگ","زباله","دود کارخانه"],c:1},
+{q:"هم‌معنی واژه زیبا چیست؟",a:["قشنگ","زشت","تاریک","دور"],c:0}
+]},
+{
+title:"🦊 روباه و زاغ",
+questions:[
+{q:"زاغ در داستان چه چیزی در دهان داشت؟",a:["پنیر","سیب","نان","گردو"],c:0},
+{q:"روباه چگونه زاغ را فریب داد؟",a:["با تعریف و تمجید","با دعوا","با پنهان شدن","با فرار"],c:0},
+{q:"پیام داستان روباه و زاغ چیست؟",a:["نباید فریب چاپلوسی را بخوریم","همیشه عجله کنیم","با دیگران دعوا کنیم","هرگز آواز نخوانیم"],c:0}
+]},
+{
+title:"🦁 قوی‌ترین حیوان جنگل",
+questions:[
+{q:"کدام ویژگی به قدرت واقعی کمک می‌کند؟",a:["فقط زور بازو","فکر و خرد","خودخواهی","تنهایی"],c:1},
+{q:"مخالف واژه قوی چیست؟",a:["نیرومند","ضعیف","توانا","محکم"],c:1},
+{q:"کدام رفتار نشانه همکاری است؟",a:["کمک به دوستان","آزار دیگران","خودخواهی","مسخره کردن"],c:0}
+]}
 ];
 
-const storageKey = "farsi4_adventure_teacher_mehin_v2";
+let stage=0;
+let index=0;
+let answered=false;
 
-let saved = loadProgress();
-let stageIndex = 0;
-let questionIndex = 0;
-let answered = false;
-
-function loadProgress(){
- try{
-  const data = JSON.parse(localStorage.getItem(storageKey));
-  if(data && Number.isInteger(data.unlocked)){
-   return {
-    unlocked:Math.max(0,Math.min(4,data.unlocked)),
-    completed:Array.isArray(data.completed)?data.completed:[]
-   };
-  }
- }catch(e){}
- return {unlocked:0,completed:[]};
-}
-
-function saveProgress(){
- localStorage.setItem(storageKey,JSON.stringify(saved));
-}
-
-function showMap(){
- hideAll();
- document.getElementById("map").style.display="block";
- drawMap();
-}
-
-function hideAll(){
- document.getElementById("welcome").style.display="none";
- document.getElementById("map").style.display="none";
- document.getElementById("quiz").style.display="none";
- document.getElementById("finish").style.display="none";
-}
-
-function drawMap(){
- const stages=document.getElementById("stages");
- stages.innerHTML="";
- const completedCount=saved.completed.length;
- document.getElementById("bar").style.width=(completedCount/4*100)+"%";
- document.getElementById("progressText").textContent=
-  "مرحله‌های تکمیل‌شده: "+completedCount+" از ۴";
-
+function drawLessons(){
+ const area=document.getElementById("lessons");
+ area.innerHTML="";
  lessons.forEach((lesson,i)=>{
-  const isDone=saved.completed.includes(i);
-  const isOpen=i<saved.unlocked;
-  const div=document.createElement("div");
-  div.className="stage"+(!isOpen?" locked":"");
-  const button=document.createElement("button");
-  button.textContent=isDone?"✅ انجام شد":isOpen?"ورود به مرحله":"🔒 قفل است";
-  button.disabled=!isOpen || isDone;
-  button.onclick=()=>startStage(i);
-  div.innerHTML="<strong>"+lesson.title+"</strong><br>";
-  div.appendChild(button);
-  stages.appendChild(div);
+  const btn=document.createElement("button");
+  btn.className="lesson";
+  btn.textContent=lesson.title+"  🚀";
+  btn.onclick=()=>startLesson(i);
+  area.appendChild(btn);
  });
-
- if(saved.unlocked>=4){
-  const done=document.createElement("p");
-  done.textContent="همه مرحله‌ها را به پایان رسانده‌ای! 🏆";
-  stages.appendChild(done);
-  const finishButton=document.createElement("button");
-  finishButton.textContent="دیدن پایان مأموریت";
-  finishButton.onclick=showFinish;
-  stages.appendChild(finishButton);
- }
 }
 
-function startStage(i){
- if(i>=saved.unlocked || i>=4)return;
- stageIndex=i;
- questionIndex=0;
+function startLesson(i){
+ stage=i;
+ index=0;
+ document.getElementById("map").style.display="none";
+ document.getElementById("finish").style.display="none";
+ document.getElementById("quiz").style.display="block";
  showQuestion();
 }
 
 function showQuestion(){
- hideAll();
- document.getElementById("quiz").style.display="block";
  answered=false;
- const lesson=lessons[stageIndex];
- const q=lesson.questions[questionIndex];
-
- document.getElementById("stageTitle").textContent=lesson.title;
- document.getElementById("questionCount").textContent=
-  "پرسش "+(questionIndex+1)+" از "+lesson.questions.length;
- document.getElementById("quizBar").style.width=
-  (questionIndex/lesson.questions.length*100)+"%";
+ const lesson=lessons[stage];
+ const q=lesson.questions[index];
+ document.getElementById("lessonTitle").textContent=lesson.title;
+ document.getElementById("number").textContent=
+ "پرسش "+(index+1)+" از "+lesson.questions.length;
  document.getElementById("question").textContent=q.q;
  document.getElementById("message").textContent="";
- document.getElementById("nextBtn").style.display="none";
+ document.getElementById("next").style.display="none";
 
- const options=document.getElementById("options");
- options.innerHTML="";
+ const area=document.getElementById("answers");
+ area.innerHTML="";
 
  q.a.forEach((answer,i)=>{
   const btn=document.createElement("button");
   btn.className="option";
   btn.textContent=(i+1)+" ـ "+answer;
   btn.onclick=()=>checkAnswer(i,btn);
-  options.appendChild(btn);
+  area.appendChild(btn);
  });
 }
 
-function checkAnswer(selected,button){
+function checkAnswer(choice,btn){
  if(answered)return;
- const q=lessons[stageIndex].questions[questionIndex];
- const message=document.getElementById("message");
+ const q=lessons[stage].questions[index];
+ const msg=document.getElementById("message");
 
- if(selected===q.c){
+ if(choice===q.c){
   answered=true;
-  button.classList.add("correct");
-  message.textContent="🌟 آفرین! پاسخ درست است.";
-  message.style.color="#168348";
+  btn.classList.add("correct");
+  msg.textContent="🌟 آفرین! پاسخ درست است.";
+  msg.style.color="green";
   document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  document.getElementById("nextBtn").style.display="inline-block";
-  document.getElementById("nextBtn").textContent=
-   questionIndex===lessons[stageIndex].questions.length-1
-   ?"پایان مرحله و ادامه ➜":"پرسش بعدی ➜";
+  document.getElementById("next").style.display="inline-block";
+  document.getElementById("next").textContent=
+   index===lessons[stage].questions.length-1
+   ?"پایان مرحله 🏆":"پرسش بعدی ➜";
  }else{
-  button.classList.add("wrong");
-  button.disabled=true;
-  message.textContent="❌ پاسخ نادرست است. دوباره فکر کن و گزینه دیگری را انتخاب کن.";
-  message.style.color="#c62828";
+  btn.classList.add("wrong");
+  btn.disabled=true;
+  msg.textContent="❌ پاسخ نادرست است. دوباره تلاش کن.";
+  msg.style.color="red";
  }
 }
 
 function nextQuestion(){
  if(!answered)return;
-
- if(questionIndex<lessons[stageIndex].questions.length-1){
-  questionIndex++;
+ if(index<lessons[stage].questions.length-1){
+  index++;
   showQuestion();
  }else{
-  if(!saved.completed.includes(stageIndex)){
-   saved.completed.push(stageIndex);
-  }
-  saved.unlocked=Math.max(saved.unlocked,stageIndex+1);
-  saveProgress();
-
-  if(saved.unlocked>=4){
-   showFinish();
-  }else{
-   showMap();
-  }
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("finish").style.display="block";
  }
 }
 
-function showFinish(){
- hideAll();
- document.getElementById("finish").style.display="block";
+function goHome(){
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("finish").style.display="none";
+ document.getElementById("map").style.display="block";
 }
+
+drawLessons();
 </script>
 </body>
 </html>
