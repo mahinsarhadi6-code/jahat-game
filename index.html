@@ -3,210 +3,232 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مأموریت نجات سرزمین واژه‌ها</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
 *{box-sizing:border-box}
-body{
- margin:0;padding:15px;
- font-family:Tahoma,sans-serif;
- text-align:center;
- color:#26344a;
- background:linear-gradient(135deg,#d9f4ff,#fff0cf);
-}
-header{
- background:#5944a5;color:white;
- padding:22px 10px;border-radius:22px;
-}
-h1{font-size:23px}
-.info{line-height:2;font-size:14px}
-.container{max-width:650px;margin:auto}
-.card{
- background:white;padding:20px;margin:18px 0;
- border-radius:20px;box-shadow:0 4px 15px #0001;
-}
-.lesson{
- display:block;width:100%;margin:12px 0;
- background:#eee9ff;color:#45318d;
- border:2px solid #d5c9ff;font-weight:bold;
-}
-button{
- padding:13px 18px;border:0;border-radius:13px;
- font-family:inherit;font-size:16px;cursor:pointer;
-}
-.option{
- display:block;width:100%;margin:10px 0;
- background:#edf2ff;color:#273653;
- border:2px solid #d5def8;text-align:right;
-}
-.option.correct{background:#d7f8df;color:#176b35}
-.option.wrong{background:#ffe0e0;color:#a32222}
-#quiz,#finish{display:none}
-#message{font-weight:bold;min-height:35px;line-height:1.9}
-#next{background:#159c62;color:white;display:none}
-#home{background:#e58a20;color:white}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(160deg,#a8edff,#d8ffd2 55%,#fff0bd);color:#28435b;min-height:100vh}
+header{text-align:center;padding:25px 12px 12px}
+h1{font-size:clamp(23px,5vw,36px);color:#7139a5;text-shadow:2px 3px #fff;margin:5px}
+.subtitle{font-weight:700;color:#39734e}
+.container{max-width:850px;margin:auto;padding:12px}
+.panel{background:#ffffffdf;border:4px solid white;border-radius:26px;padding:20px;box-shadow:0 8px 0 #83c8ba,0 12px 25px #527b6b33;margin:14px 0}
+.hero{font-size:64px;text-align:center;margin:5px}
+h2{text-align:center;color:#693c9a}
+.small{text-align:center;color:#668078;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.lesson{border:0;border-radius:22px;padding:18px 10px;min-height:145px;font-family:inherit;font-weight:900;font-size:18px;color:#29404c;cursor:pointer;box-shadow:0 6px 0 #0002;transition:.15s}
+.lesson:active,.option:active{transform:translateY(3px);box-shadow:0 2px 0 #0002}
+.lesson span{display:block;font-size:42px;margin-bottom:8px}
+.l1{background:#c9f4b9}.l2{background:#ffe5a7}.l3{background:#ffd0d8}.l4{background:#c9e5ff}
+button{font-family:inherit}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.progress{height:13px;background:#e6eee9;border-radius:20px;overflow:hidden;margin:13px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#46c68b,#9bdc53);transition:.3s}
+.question{font-size:21px;font-weight:900;line-height:1.9;text-align:center;margin:22px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:#f1f5ff;border:3px solid #d6def5;border-radius:17px;padding:14px 9px;min-height:65px;font-size:16px;font-weight:800;color:#354b65;cursor:pointer;box-shadow:0 4px 0 #c6d0e7}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#c9f8d8;border-color:#32b96b;color:#126a39}
+.option.wrong{background:#ffd5d5;border-color:#e85b5b;color:#9e2525}
+.feedback{text-align:center;font-size:17px;font-weight:900;min-height:34px;margin:17px 0 5px}
+.next,.back{display:block;border:0;border-radius:16px;padding:13px 25px;margin:14px auto 0;font-size:17px;font-weight:900;cursor:pointer}
+.next{background:#713fb1;color:white;box-shadow:0 5px #4e2785}
+.back{background:#e5f4ed;color:#28654a}
+.next:disabled{opacity:.4;cursor:not-allowed}
+.score{text-align:center;font-size:24px;font-weight:900;color:#713fb1}
+.footer{text-align:center;font-size:12px;color:#608073;padding:18px}
+@media(max-width:500px){.grid{gap:9px}.lesson{font-size:15px;min-height:130px}.options{grid-template-columns:1fr}.question{font-size:19px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🗺️ مأموریت نجات سرزمین واژه‌ها</h1>
-<div class="info">
-بازی آموزشی فارسی پایه چهارم دبستان<br>
-آموزگار: مهین سرحدی<br>
-مدرسه: علی دهقانیان
-</div>
+<div class="hero">🦊 🐦 🌳 🦁</div>
+<h1>مأموریت نجات سرزمین واژه‌ها</h1>
+<div class="subtitle">ماجراجویی شیرین با قهرمانان کلاس چهارم</div>
 </header>
-
-<div class="container">
-
-<section id="map" class="card">
-<h2>🌟 سلام قهرمان واژه‌ها!</h2>
-<p>به چهار سرزمین سفر کن و با پاسخ درست به پرسش‌ها، آن‌ها را نجات بده.</p>
-<h3>🧭 انتخاب مرحله</h3>
-<div id="lessons"></div>
-</section>
-
-<section id="quiz" class="card">
-<h2 id="lessonTitle"></h2>
-<p id="number"></p>
-<h3 id="question"></h3>
-<div id="answers"></div>
-<p id="message"></p>
-<button id="next" onclick="nextQuestion()">ادامه ➜</button>
-<button onclick="goHome()" id="home">بازگشت به نقشه</button>
-</section>
-
-<section id="finish" class="card">
-<h2>🏆 آفرین قهرمان!</h2>
-<p>تو همه پرسش‌های این مرحله را درست پاسخ دادی.</p>
-<p>سرزمین واژه‌ها نجات پیدا کرد! 🎉</p>
-<button onclick="goHome()" id="home">بازگشت به نقشه</button>
-</section>
-
+<main class="container">
+<section id="home" class="panel">
+<h2>🌟 به سرزمین واژه‌ها خوش آمدی!</h2>
+<p class="small">یک مرحله را انتخاب کن و با پاسخ دادن به سؤال‌ها ستاره بگیر.</p>
+<div class="grid">
+<button class="lesson l1" onclick="start(0)"><span>🐦</span>کوچ پرستوها<small>۱۵ سؤال</small></button>
+<button class="lesson l2" onclick="start(1)"><span>🌸</span>آفریدگار زیبایی<small>۱۵ سؤال</small></button>
+<button class="lesson l3" onclick="start(2)"><span>🦊</span>روباه و زاغ<small>۱۵ سؤال</small></button>
+<button class="lesson l4" onclick="start(3)"><span>🐿️</span>قوی‌ترین حیوان جنگل<small>۱۵ سؤال</small></button>
 </div>
+<p class="small">همهٔ مرحله‌ها از ابتدا باز هستند. موفق باشی قهرمان! ⭐</p>
+</section>
+
+<section id="game" class="panel hidden">
+<div class="topline">
+<span id="lessonName"></span>
+<span id="counter"></span>
+</div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="question" class="question"></div>
+<div id="options" class="options"></div>
+<div id="feedback" class="feedback"></div>
+<button id="next" class="next" disabled onclick="advance()">سؤال بعدی ⬅️</button>
+<button class="back" onclick="goHome()">بازگشت به نقشه 🗺️</button>
+</section>
+
+<section id="finish" class="panel hidden">
+<div class="hero">🏆🎉🌟</div>
+<h2>آفرین قهرمان سرزمین واژه‌ها!</h2>
+<div id="result" class="score"></div>
+<p class="small">تو این مأموریت را با موفقیت به پایان رساندی!</p>
+<button class="back" onclick="goHome()">بازگشت به نقشه 🗺️</button>
+</section>
+</main>
+<div class="footer">طراحی آموزشی فارسی چهارم دبستان | آموزگار: مهین سرحدی | مدرسه: علی دهقانیان</div>
 
 <script>
-const lessons=[
+const lessons = [
 {
-title:"🐦 کوچ پرستوها",
-questions:[
-{q:"پرستوها در فصل سرد چه می‌کنند؟",a:["به مناطق گرم‌تر کوچ می‌کنند","به خواب زمستانی می‌روند","در آب زندگی می‌کنند","لانه نمی‌سازند"],c:0},
-{q:"مخالف واژه گرم چیست؟",a:["روشن","سرد","زیبا","بزرگ"],c:1},
-{q:"کدام واژه نام یک پرنده است؟",a:["پرستو","درخت","ابر","چشمه"],c:0}
-]},
+name:"🐦 کوچ پرستوها",
+q:[
+["پرستوها در چه فصلی از سرزمین‌های دور بازمی‌گردند؟",["بهار","پاییز","زمستان","تابستان"],0],
+["نخستین کار پرستوها پس از بازگشت چیست؟",["ساختن لانه‌ای تازه برای همه","پیدا کردن و تعمیر لانهٔ قبلی","رفتن به جنگل","شکار حشرات"],1],
+["پرستوها معمولاً چند تخم می‌گذارند؟",["۱ تا ۲","۲ تا ۳","۴ تا ۶","۸ تا ۱۰"],2],
+["جوجه‌ها چند روز پس از تخم بیرون می‌آیند؟",["سه روز","هفت روز","ده روز","دوازده روز"],3],
+["جوجه‌ها پس از چند هفته به دنبال پدر و مادر پرواز می‌کنند؟",["یک هفته","سه هفته","پنج هفته","هفت هفته"],1],
+["چرا پرستوها در پاییز کوچ می‌کنند؟",["برای دیدن دریا","برای پیدا کردن لانه","به دلیل سردی هوا و کمیابی حشرات","برای بازی"],2],
+["پرستوها هنگام جمع شدن پیش از کوچ کجا می‌نشینند؟",["روی بام‌ها و سیم‌های برق","داخل آب","زیر خاک","روی برف"],0],
+["کدام جانور از پرستوها شکار می‌کند؟",["خرگوش","گوسفند","ماهی","عقاب"],3],
+["کدام گزینه نام یک پرندهٔ شکاری در متن است؟",["گنجشک","شاهین","کبوتر","قناری"],1],
+["مخالف واژهٔ «آسان» کدام است؟",["دشوار","راحت","ساده","آسان‌تر"],0],
+["معنی «مهاجر» چیست؟",["شکارچی","پرندهٔ کوچک","کسی که کوچ می‌کند","پرندهٔ شکاری"],2],
+["هم‌معنی «بازمی‌گردند» چیست؟",["می‌روند","برمی‌گردند","می‌پرند","می‌خوابند"],1],
+["درست یا نادرست: پرستوها هر سال لانه‌ای کاملاً جدید می‌سازند.",["درست","نادرست","فقط در زمستان","در متن گفته نشده"],1],
+["درست یا نادرست: بیشتر پرستوها سفر خود را به سلامت به پایان می‌رسانند.",["درست","نادرست","هیچ‌وقت","فقط در بهار"],0],
+["چرا کوچ پرستوها از شگفتی‌های آفرینش است؟",["چون همیشه تنها پرواز می‌کنند","چون نمی‌توانند لانه بسازند","چون راه طولانی را بدون گم کردن مسیر پیدا می‌کنند","چون پرواز نمی‌کنند"],2]
+]
+},
 {
-title:"🌺 آفریدگار زیبایی",
-questions:[
-{q:"آفریدگار زیبایی‌ها به چه معناست؟",a:["آفریننده زیبایی‌ها","تماشاگر طبیعت","دوستدار بازی","سازنده خانه"],c:0},
-{q:"کدام مورد از زیبایی‌های طبیعت است؟",a:["آلودگی هوا","گل‌های رنگارنگ","زباله","دود کارخانه"],c:1},
-{q:"هم‌معنی واژه زیبا چیست؟",a:["قشنگ","زشت","تاریک","دور"],c:0}
-]},
+name:"🌸 آفریدگار زیبایی",
+q:[
+["داور مسابقهٔ نقاشی فصل‌ها چه کسی بود؟",["ماه","خورشید","ابر","باران"],1],
+["درختان در فصل بهار چگونه آراسته شدند؟",["با برف","با برگ‌های خشک","با شکوفه‌های رنگارنگ","با میوه‌های زمستانی"],2],
+["کدام فصل دشت را با خوشه‌های طلایی گندم پوشاند؟",["تابستان","بهار","پاییز","زمستان"],0],
+["تابستان جنگل را به چه رنگی درآورد؟",["سفید","سبز تیره","خاکستری","قرمز"],1],
+["پاییز برگ درختان را به چه رنگ‌هایی درآورد؟",["آبی و سفید","سبز و صورتی","زرد و ارغوانی و قرمز","سیاه و سفید"],2],
+["در زمستان زمین چگونه شد؟",["طلایی","سبز","صورتی","سفید و پوشیده از برف"],3],
+["کدام فصل رودخانه‌ها را یخ‌زده نشان داد؟",["زمستان","بهار","تابستان","پاییز"],0],
+["در نقاشی زمستان رد پای کدام جانور دیده می‌شد؟",["شیر","گرگ","فیل","روباه"],1],
+["بهار درختان هلو و بادام و سیب را با چه چیزی آراست؟",["میوه‌های خشک","برف","شکوفه‌های صورتی","برگ‌های زرد"],2],
+["مخالف «زیبا» کدام است؟",["قشنگ","دل‌انگیز","خوشگل","زشت"],3],
+["هم‌معنی «لذت» کدام است؟",["خوشی","اندوه","ترس","خشم"],0],
+["معنی «معرفت» در بیت سعدی چیست؟",["فراموشی","شناخت و آگاهی","خواب","سرعت"],1],
+["درست یا نادرست: بهار دشت را با خوشه‌های طلایی گندم پوشاند.",["درست","نادرست","هر دو فصل","مشخص نیست"],1],
+["درست یا نادرست: زمستان جای پای گرگ‌ها را نقاشی کرد.",["درست","نادرست","فقط پاییز","فقط تابستان"],0],
+["خورشید در پایان مسابقه چه گفت؟",["فقط بهار زیباست","هیچ‌کدام زیبا نیستند","همهٔ نقاشی‌ها زیبا هستند","تابستان برنده است"],2]
+]
+},
 {
-title:"🦊 روباه و زاغ",
-questions:[
-{q:"زاغ در داستان چه چیزی در دهان داشت؟",a:["پنیر","سیب","نان","گردو"],c:0},
-{q:"روباه چگونه زاغ را فریب داد؟",a:["با تعریف و تمجید","با دعوا","با پنهان شدن","با فرار"],c:0},
-{q:"پیام داستان روباه و زاغ چیست؟",a:["نباید فریب چاپلوسی را بخوریم","همیشه عجله کنیم","با دیگران دعوا کنیم","هرگز آواز نخوانیم"],c:0}
-]},
+name:"🦊 روباه و زاغ",
+q:[
+["در شعر ارسالی، خبر داغ را چه کسی به گوش درخت گفت؟",["کلاغ","سار","آهو","روباه"],0],
+["سار از کجا پرید؟",["از روی زمین","از شاخه","از داخل لانه","از روی بام"],1],
+["در شعر، سار خبر را تا کجا برد؟",["تا کوه","تا دریا","تا پهنهٔ دشت","تا شهر"],2],
+["در شعر، آهو با چه چیزی به دشت رفت؟",["با باران","با برف","با باد","با سبزه و گل"],3],
+["در شعر، چه چیزی هوهو می‌کرد؟",["باد","خورشید","رودخانه","پرنده"],0],
+["در شعر، ابر چه می‌کرد؟",["می‌خندید","می‌بارید","می‌دوید","می‌خواند"],1],
+["معنی «خبر داغ» چیست؟",["خبر قدیمی","خبر بی‌اهمیت","خبر تازه و مهم","خبر دروغ"],2],
+["مخالف «غمگین» کدام است؟",["ناراحت","اندوهگین","افسرده","شاد"],3],
+["در حکایت، شیر از جانوران چه می‌پرسید؟",["قوی‌ترین حیوان جنگل کیست؟","زیباترین حیوان کیست؟","سریع‌ترین حیوان کیست؟","کوچک‌ترین حیوان کیست؟"],0],
+["جانوران از ترس به شیر چه می‌گفتند؟",["فیل قوی‌تر است","البته شما قوی‌ترین هستید","نمی‌دانیم","خرس قوی‌تر است"],1],
+["شیر با دیدن فیل چه کرد؟",["فرار کرد","خوابید","از او سؤال کرد","با او بازی کرد"],2],
+["فیل شیر را با چه چیزی بلند کرد؟",["پنجه","دندان","خرطوم","پا"],2],
+["معنی «قوی‌پیکر» چیست؟",["دارای جثهٔ نیرومند","بسیار کوچک","ترسو","خواب‌آلود"],0],
+["مخالف «غرور» در این داستان کدام رفتار است؟",["خودپسندی","فروتنی","تکبر","خودبزرگ‌بینی"],1],
+["پیام مناسب حکایت شیر و فیل چیست؟",["همیشه باید دیگران را ترساند","غرور خوب است","قدرت همیشه با سر و صدا همراه است","نباید مغرور و خودپسند بود"],3]
+]
+},
 {
-title:"🦁 قوی‌ترین حیوان جنگل",
-questions:[
-{q:"کدام ویژگی به قدرت واقعی کمک می‌کند؟",a:["فقط زور بازو","فکر و خرد","خودخواهی","تنهایی"],c:1},
-{q:"مخالف واژه قوی چیست؟",a:["نیرومند","ضعیف","توانا","محکم"],c:1},
-{q:"کدام رفتار نشانه همکاری است؟",a:["کمک به دوستان","آزار دیگران","خودخواهی","مسخره کردن"],c:0}
-]}
+name:"🐿️ قوی‌ترین حیوان جنگل",
+q:[
+["موشکا چه حیوانی بود؟",["سنجاب","خرگوش","روباه","خرس"],0],
+["موشکا به جز چه کسانی کسی را نمی‌شناخت؟",["کوه و خورشید","بی‌بی و درخت کاجش","خرس و پروانه","پرستوها"],1],
+["چرا موشکا تصمیم گرفت خدا را پیدا کند؟",["می‌خواست به کوه برود","می‌خواست بازی کند","می‌خواست خدا را به خانهٔ بی‌بی بیاورد","می‌خواست پرواز کند"],2],
+["کوه خدا را چگونه توصیف کرد؟",["کوچک‌ترین موجود عالم","زیباترین موجود عالم","قوی‌ترین حیوان جنگل","بزرگ‌ترین موجود عالم"],3],
+["پروانه گفت خدا از او چه ویژگی‌ای بیشتر دارد؟",["زیبایی و مهربانی","سرعت","قدرت بدنی","قد"],0],
+["خرس گفت خدا از او چه ویژگی‌ای بیشتر دارد؟",["زیبایی","قدرت","سرعت","کوچکی"],1],
+["خورشید گفت خدا کجا هست؟",["فقط در آسمان","فقط در جنگل","همه‌جا","فقط در کوه"],2],
+["آیا خدا با چشم دیده می‌شود؟",["بله، مثل خورشید","فقط شب‌ها","فقط از بالای کوه","خیر"],3],
+["خدا چگونه به صدای ما پاسخ می‌دهد؟",["با نعمت‌هایش","با نامه","با زنگ تلفن","با فریاد"],0],
+["بی‌بی گفت کدام چیزها را نمی‌توان با چشم دید؟",["درخت و گل","عشق و محبت","کوه و دریا","خورشید و ماه"],1],
+["معنی «محبت» چیست؟",["خشم","ترس","دوستی و مهربانی","غرور"],2],
+["مخالف «قوی» کدام است؟",["نیرومند","توانا","قدرتمند","ضعیف"],3],
+["هم‌معنی «غمگین» کدام است؟",["اندوهگین","شاد","خوشحال","خندان"],0],
+["موشکا برای پیدا کردن خدا ابتدا از چه کسی پرسید؟",["پروانه","کوه","خرس","خورشید"],1],
+["پیام اصلی داستان چیست؟",["خدا فقط در آسمان است","برای شناخت خدا باید او را با چشم دید","جهان پر از نشانه‌های خداوند است","فقط حیوانات خدا را می‌شناسند"],2]
+]
+}
 ];
 
-let stage=0;
-let index=0;
-let answered=false;
-
-function drawLessons(){
- const area=document.getElementById("lessons");
- area.innerHTML="";
- lessons.forEach((lesson,i)=>{
-  const btn=document.createElement("button");
-  btn.className="lesson";
-  btn.textContent=lesson.title+"  🚀";
-  btn.onclick=()=>startLesson(i);
-  area.appendChild(btn);
- });
-}
-
-function startLesson(i){
- stage=i;
- index=0;
- document.getElementById("map").style.display="none";
- document.getElementById("finish").style.display="none";
- document.getElementById("quiz").style.display="block";
+let lessonIndex=0, questionIndex=0, score=0, answered=false;
+function start(i){
+ lessonIndex=i; questionIndex=0; score=0;
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('finish').classList.add('hidden');
+ document.getElementById('game').classList.remove('hidden');
  showQuestion();
 }
-
 function showQuestion(){
  answered=false;
- const lesson=lessons[stage];
- const q=lesson.questions[index];
- document.getElementById("lessonTitle").textContent=lesson.title;
- document.getElementById("number").textContent=
- "پرسش "+(index+1)+" از "+lesson.questions.length;
- document.getElementById("question").textContent=q.q;
- document.getElementById("message").textContent="";
- document.getElementById("next").style.display="none";
-
- const area=document.getElementById("answers");
- area.innerHTML="";
-
- q.a.forEach((answer,i)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=(i+1)+" ـ "+answer;
-  btn.onclick=()=>checkAnswer(i,btn);
-  area.appendChild(btn);
+ const data=lessons[lessonIndex].q[questionIndex];
+ document.getElementById('lessonName').textContent=lessons[lessonIndex].name;
+ document.getElementById('counter').textContent=`سؤال ${questionIndex+1} از ۱۵`;
+ document.getElementById('bar').style.width=(questionIndex/15*100)+'%';
+ document.getElementById('question').textContent=data[0];
+ document.getElementById('feedback').textContent='';
+ document.getElementById('next').disabled=true;
+ document.getElementById('next').textContent=questionIndex===14?'پایان مرحله 🏆':'سؤال بعدی ⬅️';
+ const box=document.getElementById('options');
+ box.innerHTML='';
+ data[1].forEach((choice,index)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=['الف','ب','ج','د'][index]+' ـ '+choice;
+  b.onclick=()=>choose(index,b);
+  box.appendChild(b);
  });
 }
-
-function checkAnswer(choice,btn){
+function choose(index,button){
  if(answered)return;
- const q=lessons[stage].questions[index];
- const msg=document.getElementById("message");
-
- if(choice===q.c){
-  answered=true;
-  btn.classList.add("correct");
-  msg.textContent="🌟 آفرین! پاسخ درست است.";
-  msg.style.color="green";
-  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  document.getElementById("next").style.display="inline-block";
-  document.getElementById("next").textContent=
-   index===lessons[stage].questions.length-1
-   ?"پایان مرحله 🏆":"پرسش بعدی ➜";
+ const data=lessons[lessonIndex].q[questionIndex];
+ const buttons=[...document.querySelectorAll('.option')];
+ if(index===data[2]){
+  answered=true; score++;
+  button.classList.add('correct');
+  buttons.forEach(b=>b.disabled=true);
+  document.getElementById('feedback').textContent='🌟 آفرین! پاسخ درست است.';
+  document.getElementById('next').disabled=false;
  }else{
-  btn.classList.add("wrong");
-  btn.disabled=true;
-  msg.textContent="❌ پاسخ نادرست است. دوباره تلاش کن.";
-  msg.style.color="red";
+  button.classList.add('wrong');
+  button.disabled=true;
+  document.getElementById('feedback').textContent='😊 دوباره فکر کن! هنوز می‌توانی جواب درست را پیدا کنی.';
  }
 }
-
-function nextQuestion(){
+function advance(){
  if(!answered)return;
- if(index<lessons[stage].questions.length-1){
-  index++;
-  showQuestion();
- }else{
-  document.getElementById("quiz").style.display="none";
-  document.getElementById("finish").style.display="block";
+ if(questionIndex===14){
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('finish').classList.remove('hidden');
+  document.getElementById('result').textContent=`⭐ امتیاز تو: ${score} از ۱۵`;
+  return;
  }
+ questionIndex++;
+ showQuestion();
 }
-
 function goHome(){
- document.getElementById("quiz").style.display="none";
- document.getElementById("finish").style.display="none";
- document.getElementById("map").style.display="block";
+ document.getElementById('game').classList.add('hidden');
+ document.getElementById('finish').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
 }
-
-drawLessons();
 </script>
 </body>
 </html>
