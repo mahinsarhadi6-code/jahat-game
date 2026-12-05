@@ -3,232 +3,303 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مأموریت نجات سرزمین واژه‌ها</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقه بزرگ دانشمندان کوچک ⚡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
 *{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(160deg,#a8edff,#d8ffd2 55%,#fff0bd);color:#28435b;min-height:100vh}
-header{text-align:center;padding:25px 12px 12px}
-h1{font-size:clamp(23px,5vw,36px);color:#7139a5;text-shadow:2px 3px #fff;margin:5px}
-.subtitle{font-weight:700;color:#39734e}
-.container{max-width:850px;margin:auto;padding:12px}
-.panel{background:#ffffffdf;border:4px solid white;border-radius:26px;padding:20px;box-shadow:0 8px 0 #83c8ba,0 12px 25px #527b6b33;margin:14px 0}
-.hero{font-size:64px;text-align:center;margin:5px}
-h2{text-align:center;color:#693c9a}
-.small{text-align:center;color:#668078;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.lesson{border:0;border-radius:22px;padding:18px 10px;min-height:145px;font-family:inherit;font-weight:900;font-size:18px;color:#29404c;cursor:pointer;box-shadow:0 6px 0 #0002;transition:.15s}
-.lesson:active,.option:active{transform:translateY(3px);box-shadow:0 2px 0 #0002}
-.lesson span{display:block;font-size:42px;margin-bottom:8px}
-.l1{background:#c9f4b9}.l2{background:#ffe5a7}.l3{background:#ffd0d8}.l4{background:#c9e5ff}
-button{font-family:inherit}
+body{
+margin:0;padding:15px;min-height:100vh;
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#d9f4ff,#eadcff,#fff1d6);
+display:flex;justify-content:center;align-items:center;color:#28334a
+}
+.card{
+width:100%;max-width:740px;background:white;
+padding:25px;border-radius:25px;
+box-shadow:0 10px 35px #5553;text-align:center
+}
+h1{color:#7544bd;font-size:26px}
+.hero{font-size:60px}
 .hidden{display:none!important}
-.topline{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
-.progress{height:13px;background:#e6eee9;border-radius:20px;overflow:hidden;margin:13px 0}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#46c68b,#9bdc53);transition:.3s}
-.question{font-size:21px;font-weight:900;line-height:1.9;text-align:center;margin:22px 0}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.option{background:#f1f5ff;border:3px solid #d6def5;border-radius:17px;padding:14px 9px;min-height:65px;font-size:16px;font-weight:800;color:#354b65;cursor:pointer;box-shadow:0 4px 0 #c6d0e7}
-.option:disabled{cursor:default;opacity:1}
-.option.correct{background:#c9f8d8;border-color:#32b96b;color:#126a39}
-.option.wrong{background:#ffd5d5;border-color:#e85b5b;color:#9e2525}
-.feedback{text-align:center;font-size:17px;font-weight:900;min-height:34px;margin:17px 0 5px}
-.next,.back{display:block;border:0;border-radius:16px;padding:13px 25px;margin:14px auto 0;font-size:17px;font-weight:900;cursor:pointer}
-.next{background:#713fb1;color:white;box-shadow:0 5px #4e2785}
-.back{background:#e5f4ed;color:#28654a}
-.next:disabled{opacity:.4;cursor:not-allowed}
-.score{text-align:center;font-size:24px;font-weight:900;color:#713fb1}
-.footer{text-align:center;font-size:12px;color:#608073;padding:18px}
-@media(max-width:500px){.grid{gap:9px}.lesson{font-size:15px;min-height:130px}.options{grid-template-columns:1fr}.question{font-size:19px}}
+p{line-height:2}
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.stats span{background:#f0e9ff;padding:12px;border-radius:12px;font-weight:bold}
+.bar{height:13px;background:#eee;border-radius:20px;margin:20px 0;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#24c6dc,#7950d2);transition:.3s}
+.chapter{color:#7445b9;font-weight:bold;margin:15px}
+.question{
+background:#f2efff;padding:22px;border-radius:18px;
+font-size:19px;font-weight:bold;line-height:2;margin:20px 0
+}
+.options{display:grid;gap:12px}
+.option{
+padding:15px;border:2px solid #ded5f5;
+background:white;border-radius:14px;font-size:16px;
+font-family:inherit;cursor:pointer;line-height:1.8;
+transition:.2s
+}
+.option:hover:not(:disabled){background:#eee5ff;border-color:#8051ca;transform:translateY(-2px)}
+.option:disabled{cursor:default}
+.correct{background:#c9f5d6!important;border:2px solid #199747!important;color:#12632e;font-weight:bold}
+.wrong{background:#ffdada!important;border:2px solid #df4040!important;color:#a21c1c}
+.feedback{display:none;padding:17px;border-radius:15px;margin-top:18px;line-height:2}
+.good{display:block;background:#ddf8e6;color:#146a35}
+.bad{display:block;background:#ffe5e5;color:#a32323}
+button.next,.start{
+background:#7042bd;color:white;border:0;border-radius:14px;
+padding:15px 28px;font-size:17px;cursor:pointer;
+font-family:inherit;margin-top:20px
+}
+.next{display:none}
+.result{font-size:20px;line-height:2.4;color:#6940ae;font-weight:bold}
+.footer{font-size:12px;color:#999;margin-top:25px}
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+@keyframes fall{
+0%{transform:translateY(-30px) rotate(0);opacity:1}
+100%{transform:translateY(100vh) rotate(600deg);opacity:0}
+}
+.medal{font-size:90px;animation:bounce 1s infinite}
+.star{
+position:fixed;top:-30px;z-index:9999;
+pointer-events:none;font-size:25px;
+animation:fall 3s linear forwards
+}
+.level{background:#fff3cd;padding:12px;border-radius:15px;color:#815400;font-weight:bold;margin:12px 0}
 </style>
 </head>
 <body>
-<header>
-<div class="hero">🦊 🐦 🌳 🦁</div>
-<h1>مأموریت نجات سرزمین واژه‌ها</h1>
-<div class="subtitle">ماجراجویی شیرین با قهرمانان کلاس چهارم</div>
-</header>
-<main class="container">
-<section id="home" class="panel">
-<h2>🌟 به سرزمین واژه‌ها خوش آمدی!</h2>
-<p class="small">یک مرحله را انتخاب کن و با پاسخ دادن به سؤال‌ها ستاره بگیر.</p>
-<div class="grid">
-<button class="lesson l1" onclick="start(0)"><span>🐦</span>کوچ پرستوها<small>۱۵ سؤال</small></button>
-<button class="lesson l2" onclick="start(1)"><span>🌸</span>آفریدگار زیبایی<small>۱۵ سؤال</small></button>
-<button class="lesson l3" onclick="start(2)"><span>🦊</span>روباه و زاغ<small>۱۵ سؤال</small></button>
-<button class="lesson l4" onclick="start(3)"><span>🐿️</span>قوی‌ترین حیوان جنگل<small>۱۵ سؤال</small></button>
-</div>
-<p class="small">همهٔ مرحله‌ها از ابتدا باز هستند. موفق باشی قهرمان! ⭐</p>
-</section>
+<div class="card">
 
-<section id="game" class="panel hidden">
-<div class="topline">
-<span id="lessonName"></span>
-<span id="counter"></span>
+<div id="start">
+<div class="hero">⚡🌞🔋</div>
+<h1>مسابقه بزرگ دانشمندان کوچک</h1>
+<p>سلام قهرمان کوچولو! 🌟</p>
+<p>آماده‌ای در دنیای انرژی ماجراجویی کنی؟</p>
+<p>📚 علوم پایه چهارم دبستان</p>
+<p>📝 ۴۰ سؤال از فصل سوم و چهارم</p>
+<p>⭐ هر پاسخ درست ۵ امتیاز</p>
+<p>🏆 نمره نهایی از ۲۰۰</p>
+<p>هر سؤال فقط یک بار قابل پاسخ‌گویی است.</p>
+<button class="start" onclick="begin()">شروع مسابقه 🚀</button>
 </div>
-<div class="progress"><div id="bar" class="bar"></div></div>
-<div id="question" class="question"></div>
-<div id="options" class="options"></div>
+
+<div id="quiz" class="hidden">
+<h1>⚡ چالش دانشمندان کوچک</h1>
+<div class="stats">
+<span id="number"></span>
+<span id="score">⭐ امتیاز: ۰</span>
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="chapter" id="chapter"></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
 <div id="feedback" class="feedback"></div>
-<button id="next" class="next" disabled onclick="advance()">سؤال بعدی ⬅️</button>
-<button class="back" onclick="goHome()">بازگشت به نقشه 🗺️</button>
-</section>
+<button id="next" class="next" onclick="goNext()">سؤال بعدی ➜</button>
+</div>
 
-<section id="finish" class="panel hidden">
+<div id="finish" class="hidden">
 <div class="hero">🏆🎉🌟</div>
-<h2>آفرین قهرمان سرزمین واژه‌ها!</h2>
-<div id="result" class="score"></div>
-<p class="small">تو این مأموریت را با موفقیت به پایان رساندی!</p>
-<button class="back" onclick="goHome()">بازگشت به نقشه 🗺️</button>
-</section>
-</main>
-<div class="footer">طراحی آموزشی فارسی چهارم دبستان | آموزگار: مهین سرحدی | مدرسه: علی دهقانیان</div>
+<h1>آفرین! مسابقه تمام شد</h1>
+<div class="result" id="result"></div>
+<p id="message"></p>
+<p>تو یک دانشمند کوچک و پرتلاشی! ❤️</p>
+</div>
+
+<div class="footer">بازی آموزشی علوم چهارم دبستان</div>
+</div>
 
 <script>
-const lessons = [
-{
-name:"🐦 کوچ پرستوها",
-q:[
-["پرستوها در چه فصلی از سرزمین‌های دور بازمی‌گردند؟",["بهار","پاییز","زمستان","تابستان"],0],
-["نخستین کار پرستوها پس از بازگشت چیست؟",["ساختن لانه‌ای تازه برای همه","پیدا کردن و تعمیر لانهٔ قبلی","رفتن به جنگل","شکار حشرات"],1],
-["پرستوها معمولاً چند تخم می‌گذارند؟",["۱ تا ۲","۲ تا ۳","۴ تا ۶","۸ تا ۱۰"],2],
-["جوجه‌ها چند روز پس از تخم بیرون می‌آیند؟",["سه روز","هفت روز","ده روز","دوازده روز"],3],
-["جوجه‌ها پس از چند هفته به دنبال پدر و مادر پرواز می‌کنند؟",["یک هفته","سه هفته","پنج هفته","هفت هفته"],1],
-["چرا پرستوها در پاییز کوچ می‌کنند؟",["برای دیدن دریا","برای پیدا کردن لانه","به دلیل سردی هوا و کمیابی حشرات","برای بازی"],2],
-["پرستوها هنگام جمع شدن پیش از کوچ کجا می‌نشینند؟",["روی بام‌ها و سیم‌های برق","داخل آب","زیر خاک","روی برف"],0],
-["کدام جانور از پرستوها شکار می‌کند؟",["خرگوش","گوسفند","ماهی","عقاب"],3],
-["کدام گزینه نام یک پرندهٔ شکاری در متن است؟",["گنجشک","شاهین","کبوتر","قناری"],1],
-["مخالف واژهٔ «آسان» کدام است؟",["دشوار","راحت","ساده","آسان‌تر"],0],
-["معنی «مهاجر» چیست؟",["شکارچی","پرندهٔ کوچک","کسی که کوچ می‌کند","پرندهٔ شکاری"],2],
-["هم‌معنی «بازمی‌گردند» چیست؟",["می‌روند","برمی‌گردند","می‌پرند","می‌خوابند"],1],
-["درست یا نادرست: پرستوها هر سال لانه‌ای کاملاً جدید می‌سازند.",["درست","نادرست","فقط در زمستان","در متن گفته نشده"],1],
-["درست یا نادرست: بیشتر پرستوها سفر خود را به سلامت به پایان می‌رسانند.",["درست","نادرست","هیچ‌وقت","فقط در بهار"],0],
-["چرا کوچ پرستوها از شگفتی‌های آفرینش است؟",["چون همیشه تنها پرواز می‌کنند","چون نمی‌توانند لانه بسازند","چون راه طولانی را بدون گم کردن مسیر پیدا می‌کنند","چون پرواز نمی‌کنند"],2]
-]
-},
-{
-name:"🌸 آفریدگار زیبایی",
-q:[
-["داور مسابقهٔ نقاشی فصل‌ها چه کسی بود؟",["ماه","خورشید","ابر","باران"],1],
-["درختان در فصل بهار چگونه آراسته شدند؟",["با برف","با برگ‌های خشک","با شکوفه‌های رنگارنگ","با میوه‌های زمستانی"],2],
-["کدام فصل دشت را با خوشه‌های طلایی گندم پوشاند؟",["تابستان","بهار","پاییز","زمستان"],0],
-["تابستان جنگل را به چه رنگی درآورد؟",["سفید","سبز تیره","خاکستری","قرمز"],1],
-["پاییز برگ درختان را به چه رنگ‌هایی درآورد؟",["آبی و سفید","سبز و صورتی","زرد و ارغوانی و قرمز","سیاه و سفید"],2],
-["در زمستان زمین چگونه شد؟",["طلایی","سبز","صورتی","سفید و پوشیده از برف"],3],
-["کدام فصل رودخانه‌ها را یخ‌زده نشان داد؟",["زمستان","بهار","تابستان","پاییز"],0],
-["در نقاشی زمستان رد پای کدام جانور دیده می‌شد؟",["شیر","گرگ","فیل","روباه"],1],
-["بهار درختان هلو و بادام و سیب را با چه چیزی آراست؟",["میوه‌های خشک","برف","شکوفه‌های صورتی","برگ‌های زرد"],2],
-["مخالف «زیبا» کدام است؟",["قشنگ","دل‌انگیز","خوشگل","زشت"],3],
-["هم‌معنی «لذت» کدام است؟",["خوشی","اندوه","ترس","خشم"],0],
-["معنی «معرفت» در بیت سعدی چیست؟",["فراموشی","شناخت و آگاهی","خواب","سرعت"],1],
-["درست یا نادرست: بهار دشت را با خوشه‌های طلایی گندم پوشاند.",["درست","نادرست","هر دو فصل","مشخص نیست"],1],
-["درست یا نادرست: زمستان جای پای گرگ‌ها را نقاشی کرد.",["درست","نادرست","فقط پاییز","فقط تابستان"],0],
-["خورشید در پایان مسابقه چه گفت؟",["فقط بهار زیباست","هیچ‌کدام زیبا نیستند","همهٔ نقاشی‌ها زیبا هستند","تابستان برنده است"],2]
-]
-},
-{
-name:"🦊 روباه و زاغ",
-q:[
-["در شعر ارسالی، خبر داغ را چه کسی به گوش درخت گفت؟",["کلاغ","سار","آهو","روباه"],0],
-["سار از کجا پرید؟",["از روی زمین","از شاخه","از داخل لانه","از روی بام"],1],
-["در شعر، سار خبر را تا کجا برد؟",["تا کوه","تا دریا","تا پهنهٔ دشت","تا شهر"],2],
-["در شعر، آهو با چه چیزی به دشت رفت؟",["با باران","با برف","با باد","با سبزه و گل"],3],
-["در شعر، چه چیزی هوهو می‌کرد؟",["باد","خورشید","رودخانه","پرنده"],0],
-["در شعر، ابر چه می‌کرد؟",["می‌خندید","می‌بارید","می‌دوید","می‌خواند"],1],
-["معنی «خبر داغ» چیست؟",["خبر قدیمی","خبر بی‌اهمیت","خبر تازه و مهم","خبر دروغ"],2],
-["مخالف «غمگین» کدام است؟",["ناراحت","اندوهگین","افسرده","شاد"],3],
-["در حکایت، شیر از جانوران چه می‌پرسید؟",["قوی‌ترین حیوان جنگل کیست؟","زیباترین حیوان کیست؟","سریع‌ترین حیوان کیست؟","کوچک‌ترین حیوان کیست؟"],0],
-["جانوران از ترس به شیر چه می‌گفتند؟",["فیل قوی‌تر است","البته شما قوی‌ترین هستید","نمی‌دانیم","خرس قوی‌تر است"],1],
-["شیر با دیدن فیل چه کرد؟",["فرار کرد","خوابید","از او سؤال کرد","با او بازی کرد"],2],
-["فیل شیر را با چه چیزی بلند کرد؟",["پنجه","دندان","خرطوم","پا"],2],
-["معنی «قوی‌پیکر» چیست؟",["دارای جثهٔ نیرومند","بسیار کوچک","ترسو","خواب‌آلود"],0],
-["مخالف «غرور» در این داستان کدام رفتار است؟",["خودپسندی","فروتنی","تکبر","خودبزرگ‌بینی"],1],
-["پیام مناسب حکایت شیر و فیل چیست؟",["همیشه باید دیگران را ترساند","غرور خوب است","قدرت همیشه با سر و صدا همراه است","نباید مغرور و خودپسند بود"],3]
-]
-},
-{
-name:"🐿️ قوی‌ترین حیوان جنگل",
-q:[
-["موشکا چه حیوانی بود؟",["سنجاب","خرگوش","روباه","خرس"],0],
-["موشکا به جز چه کسانی کسی را نمی‌شناخت؟",["کوه و خورشید","بی‌بی و درخت کاجش","خرس و پروانه","پرستوها"],1],
-["چرا موشکا تصمیم گرفت خدا را پیدا کند؟",["می‌خواست به کوه برود","می‌خواست بازی کند","می‌خواست خدا را به خانهٔ بی‌بی بیاورد","می‌خواست پرواز کند"],2],
-["کوه خدا را چگونه توصیف کرد؟",["کوچک‌ترین موجود عالم","زیباترین موجود عالم","قوی‌ترین حیوان جنگل","بزرگ‌ترین موجود عالم"],3],
-["پروانه گفت خدا از او چه ویژگی‌ای بیشتر دارد؟",["زیبایی و مهربانی","سرعت","قدرت بدنی","قد"],0],
-["خرس گفت خدا از او چه ویژگی‌ای بیشتر دارد؟",["زیبایی","قدرت","سرعت","کوچکی"],1],
-["خورشید گفت خدا کجا هست؟",["فقط در آسمان","فقط در جنگل","همه‌جا","فقط در کوه"],2],
-["آیا خدا با چشم دیده می‌شود؟",["بله، مثل خورشید","فقط شب‌ها","فقط از بالای کوه","خیر"],3],
-["خدا چگونه به صدای ما پاسخ می‌دهد؟",["با نعمت‌هایش","با نامه","با زنگ تلفن","با فریاد"],0],
-["بی‌بی گفت کدام چیزها را نمی‌توان با چشم دید؟",["درخت و گل","عشق و محبت","کوه و دریا","خورشید و ماه"],1],
-["معنی «محبت» چیست؟",["خشم","ترس","دوستی و مهربانی","غرور"],2],
-["مخالف «قوی» کدام است؟",["نیرومند","توانا","قدرتمند","ضعیف"],3],
-["هم‌معنی «غمگین» کدام است؟",["اندوهگین","شاد","خوشحال","خندان"],0],
-["موشکا برای پیدا کردن خدا ابتدا از چه کسی پرسید؟",["پروانه","کوه","خرس","خورشید"],1],
-["پیام اصلی داستان چیست؟",["خدا فقط در آسمان است","برای شناخت خدا باید او را با چشم دید","جهان پر از نشانه‌های خداوند است","فقط حیوانات خدا را می‌شناسند"],2]
-]
-}
+const questions = [
+
+/* فصل سوم */
+
+{c:3,q:"۱. کدام گزینه نمونه‌ای از انرژی نورانی است؟",o:["صدای زنگ","نور خورشید","گرمای بخاری","حرکت توپ"],a:1,e:"نور خورشید نمونه‌ای از انرژی نورانی است."},
+{c:3,q:"۲. کدام مورد نمونه انرژی صوتی است؟",o:["صدای زنگ مدرسه","نور چراغ","گرمای آتش","حرکت خودرو"],a:0,e:"صدای زنگ نوعی انرژی صوتی است."},
+{c:3,q:"۳. کدام یک از سوخت‌های فسیلی است؟",o:["نور خورشید","باد","نفت","آب جاری"],a:2,e:"نفت یکی از سوخت‌های فسیلی است."},
+{c:3,q:"۴. کدام سوخت از بقایای جانداران قدیمی در زیر زمین به وجود آمده است؟",o:["زغال‌سنگ","باد","نور خورشید","آب"],a:0,e:"زغال‌سنگ از سوخت‌های فسیلی است که در طی زمان طولانی تشکیل شده است."},
+{c:3,q:"۵. کدام مورد منبع انرژی تجدیدپذیر است؟",o:["نفت","گاز طبیعی","زغال‌سنگ","خورشید"],a:3,e:"انرژی خورشید تجدیدپذیر است."},
+{c:3,q:"۶. کدام انرژی تجدیدناپذیر است؟",o:["باد","خورشید","نفت","انرژی آب جاری"],a:2,e:"نفت منبعی تجدیدناپذیر است."},
+{c:3,q:"۷. کدام گزینه نمونه‌ای از انرژی تجدیدپذیر است؟",o:["گاز طبیعی","زغال‌سنگ","نفت","باد"],a:3,e:"باد منبعی تجدیدپذیر برای تولید انرژی است."},
+{c:3,q:"۸. کدام وسیله انرژی خورشید را به برق تبدیل می‌کند؟",o:["صفحه خورشیدی","بخاری نفتی","چراغ نفتی","زغال‌سنگ"],a:0,e:"صفحه خورشیدی می‌تواند نور خورشید را به انرژی الکتریکی تبدیل کند."},
+{c:3,q:"۹. از سوختن بنزین در خودرو چه نوع انرژی‌ای برای حرکت خودرو فراهم می‌شود؟",o:["انرژی حرکتی","فقط نورانی","فقط صوتی","انرژی آب"],a:0,e:"انرژی شیمیایی بنزین در موتور خودرو به انرژی حرکتی تبدیل می‌شود."},
+{c:3,q:"۱۰. کدام کار باعث آلودگی بیشتر هوا می‌شود؟",o:["استفاده از انرژی خورشیدی","سوزاندن سوخت‌های فسیلی","استفاده از باد","خاموش کردن چراغ اضافی"],a:1,e:"سوزاندن سوخت‌های فسیلی می‌تواند گازها و ذرات آلاینده وارد هوا کند."},
+{c:3,q:"۱۱. کدام گزینه از کاربردهای انرژی باد است؟",o:["چرخاندن توربین بادی","ساخت کاغذ","تولید زغال‌سنگ","ساخت پلاستیک"],a:0,e:"باد می‌تواند پره‌های توربین را بچرخاند و برق تولید کند."},
+{c:3,q:"۱۲. کدام کار برای صرفه‌جویی در مصرف انرژی مناسب است؟",o:["روشن گذاشتن چراغ‌ها","باز گذاشتن در یخچال","خاموش کردن چراغ اضافی","روشن گذاشتن تلویزیون"],a:2,e:"خاموش کردن وسایل غیرضروری از هدررفت انرژی جلوگیری می‌کند."},
+{c:3,q:"۱۳. کدام گزینه نمونه انرژی گرمایی است؟",o:["گرمای بخاری","صدای بلندگو","نور ماه","حرکت توپ"],a:0,e:"بخاری انرژی گرمایی تولید می‌کند."},
+{c:3,q:"۱۴. برای پخت غذا در اجاق گاز از چه چیزی استفاده می‌شود؟",o:["گاز طبیعی","نور ماه","باد","آب"],a:0,e:"گاز طبیعی یکی از سوخت‌های مورد استفاده در اجاق گاز است."},
+{c:3,q:"۱۵. کدام مورد به حفظ منابع سوخت‌های فسیلی کمک می‌کند؟",o:["مصرف بی‌رویه بنزین","استفاده بیهوده از خودرو","استفاده از وسایل حمل‌ونقل عمومی","روشن گذاشتن خودرو هنگام توقف"],a:2,e:"استفاده از وسایل حمل‌ونقل عمومی مصرف سوخت را کاهش می‌دهد."},
+{c:3,q:"۱۶. انرژی ذخیره شده در مواد غذایی چه نوع انرژی است؟",o:["شیمیایی","صوتی","نورانی","حرکتی"],a:0,e:"مواد غذایی دارای انرژی شیمیایی هستند."},
+{c:3,q:"۱۷. کدام گزینه نمونه تبدیل انرژی الکتریکی به حرارتی است؟",o:["اتو برقی","بلندگو","دوچرخه","آینه"],a:0,e:"اتو برقی انرژی الکتریکی را به گرما تبدیل می‌کند."},
+{c:3,q:"۱۸. چرا باید در مصرف سوخت‌های فسیلی صرفه‌جویی کنیم؟",o:["چون منابع محدودی هستند","چون به سرعت تولید می‌شوند","چون هیچ کاربردی ندارند","چون نور تولید نمی‌کنند"],a:0,e:"سوخت‌های فسیلی تجدیدناپذیر هستند و منابع آن‌ها محدود است."},
+{c:3,q:"۱۹. کدام رفتار در مصرف انرژی درست است؟",o:["باز گذاشتن پنجره هنگام روشن بودن بخاری","تنظیم مناسب دمای خانه","روشن گذاشتن همه چراغ‌ها","استفاده بی‌دلیل از خودرو"],a:1,e:"تنظیم مناسب دمای خانه از هدررفت انرژی جلوگیری می‌کند."},
+{c:3,q:"۲۰. کدام مورد نمونه استفاده درست از نور طبیعی است؟",o:["روشن کردن چراغ در روز روشن","استفاده از نور خورشید در طول روز","پوشاندن همه پنجره‌ها","روشن گذاشتن چراغ در اتاق خالی"],a:1,e:"استفاده از نور روز می‌تواند مصرف برق را کاهش دهد."},
+
+/* فصل چهارم */
+
+{c:4,q:"۲۱. کدام وسیله انرژی الکتریکی را به نور تبدیل می‌کند؟",o:["لامپ","بلندگو","کتاب","خط‌کش"],a:0,e:"لامپ انرژی الکتریکی را به نور و مقداری گرما تبدیل می‌کند."},
+{c:4,q:"۲۲. اجزای اصلی یک مدار الکتریکی ساده کدام‌اند؟",o:["باتری، سیم و لامپ","کاغذ، مداد و پاک‌کن","آب، خاک و سنگ","کتاب و دفتر"],a:0,e:"باتری، سیم و مصرف‌کننده مانند لامپ از اجزای مدار ساده هستند."},
+{c:4,q:"۲۳. برای روشن شدن لامپ، مدار باید چگونه باشد؟",o:["باز","بسته","قطع شده","بدون باتری"],a:1,e:"در مدار بسته مسیر عبور جریان کامل است."},
+{c:4,q:"۲۴. وظیفه کلید در مدار چیست؟",o:["تولید برق","باز و بسته کردن مدار","تولید نور خورشید","ساخت باتری"],a:1,e:"کلید برای قطع و وصل کردن جریان در مدار استفاده می‌شود."},
+{c:4,q:"۲۵. کدام ماده رسانای الکتریکی است؟",o:["پلاستیک","چوب خشک","مس","لاستیک"],a:2,e:"مس فلزی رساناست و جریان الکتریکی را عبور می‌دهد."},
+{c:4,q:"۲۶. کدام ماده نارسانای الکتریکی است؟",o:["آهن","مس","آلومینیوم","پلاستیک"],a:3,e:"پلاستیک در شرایط معمول نارسانای الکتریکی است."},
+{c:4,q:"۲۷. در مدار متوالی، لامپ‌ها چگونه قرار می‌گیرند؟",o:["پشت سر هم در یک مسیر","در شاخه‌های جداگانه","بدون سیم","بدون باتری"],a:0,e:"در مدار متوالی اجزا در یک مسیر قرار می‌گیرند."},
+{c:4,q:"۲۸. در مدار موازی، لامپ‌ها چگونه به هم متصل می‌شوند؟",o:["فقط پشت سر هم","در شاخه‌های جداگانه","بدون سیم","بدون منبع برق"],a:1,e:"در مدار موازی هر لامپ در شاخه‌ای جداگانه قرار می‌گیرد."},
+{c:4,q:"۲۹. اگر یکی از لامپ‌های مدار متوالی بسوزد، چه اتفاقی می‌افتد؟",o:["لامپ دیگر هم خاموش می‌شود","لامپ دیگر پرنورتر می‌شود","باتری شارژ می‌شود","هیچ تغییری نمی‌کند"],a:0,e:"در مدار متوالی با قطع مسیر مشترک، همه لامپ‌ها خاموش می‌شوند."},
+{c:4,q:"۳۰. اگر یکی از لامپ‌های مدار موازی بسوزد، لامپ دیگر چه وضعی دارد؟",o:["حتماً خاموش می‌شود","می‌تواند روشن بماند","باتری از بین می‌رود","سیم ناپدید می‌شود"],a:1,e:"در مدار موازی مسیر لامپ‌ها جداست؛ بنابراین لامپ دیگر می‌تواند روشن بماند."},
+{c:4,q:"۳۱. اگر سیم مدار قطع شود چه اتفاقی می‌افتد؟",o:["لامپ خاموش می‌شود","لامپ پرنورتر می‌شود","باتری بزرگ می‌شود","سیم تبدیل به لامپ می‌شود"],a:0,e:"با قطع سیم، مسیر جریان کامل نیست و لامپ خاموش می‌شود."},
+{c:4,q:"۳۲. کدام وسیله منبع انرژی در مدار ساده است؟",o:["لامپ","باتری","کلید","سیم"],a:1,e:"باتری انرژی لازم برای کار مدار را فراهم می‌کند."},
+{c:4,q:"۳۳. کدام گزینه درباره مدار موازی درست است؟",o:["یک مسیر دارد","چند شاخه دارد","هیچ سیمی ندارد","باتری ندارد"],a:1,e:"مدار موازی چند شاخه برای عبور جریان دارد."},
+{c:4,q:"۳۴. کدام گزینه درباره مدار متوالی درست است؟",o:["چند مسیر جدا دارد","یک مسیر برای عبور جریان دارد","بدون سیم است","بدون لامپ است"],a:1,e:"در مدار متوالی اجزا در یک مسیر مشترک قرار دارند."},
+{c:4,q:"۳۵. چرا روکش سیم برق را از پلاستیک می‌سازند؟",o:["چون رساناست","چون نارساناست و از تماس با سیم جلوگیری می‌کند","چون نور تولید می‌کند","چون باتری است"],a:1,e:"پلاستیک نارسانا است و از تماس مستقیم با بخش رسانای سیم جلوگیری می‌کند."},
+{c:4,q:"۳۶. اگر کلید مدار باز باشد، لامپ چه وضعیتی دارد؟",o:["روشن می‌شود","خاموش می‌ماند","پرنورتر می‌شود","می‌چرخد"],a:1,e:"در مدار باز جریان برقرار نمی‌شود."},
+{c:4,q:"۳۷. کدام وسیله می‌تواند انرژی الکتریکی را به انرژی صوتی تبدیل کند؟",o:["بلندگو","اتو","آینه","مداد"],a:0,e:"بلندگو انرژی الکتریکی را به صوت تبدیل می‌کند."},
+{c:4,q:"۳۸. کدام کار هنگام استفاده از برق خطرناک است؟",o:["استفاده از وسایل سالم","دست زدن به پریز با دست خیس","خاموش کردن چراغ اضافی","کمک گرفتن از بزرگ‌ترها"],a:1,e:"دست زدن به وسایل برقی با دست خیس خطر برق‌گرفتگی دارد."},
+{c:4,q:"۳۹. اگر بخواهیم با سوختن یک لامپ، لامپ دیگر روشن بماند، کدام مدار مناسب‌تر است؟",o:["مدار متوالی","مدار موازی","مدار باز","مدار قطع‌شده"],a:1,e:"در مدار موازی هر لامپ شاخه جداگانه دارد."},
+{c:4,q:"۴۰. کدام گزینه تفاوت اصلی مدار متوالی و موازی را نشان می‌دهد؟",o:["متوالی یک مسیر و موازی چند شاخه دارد","هر دو بدون سیم هستند","موازی باتری ندارد","متوالی همیشه چند شاخه دارد"],a:0,e:"مدار متوالی یک مسیر مشترک و مدار موازی چند شاخه دارد."}
 ];
 
-let lessonIndex=0, questionIndex=0, score=0, answered=false;
-function start(i){
- lessonIndex=i; questionIndex=0; score=0;
- document.getElementById('home').classList.add('hidden');
- document.getElementById('finish').classList.add('hidden');
- document.getElementById('game').classList.remove('hidden');
- showQuestion();
+let index=0,score=0,correct=0,wrong=0,locked=false;
+
+function sound(type){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+const ctx=new AC();
+const notes=type==="good"?[523,659,784,1046]:[330,260];
+notes.forEach((freq,i)=>{
+const osc=ctx.createOscillator();
+const gain=ctx.createGain();
+osc.frequency.value=freq;
+osc.type="sine";
+gain.gain.setValueAtTime(.12,ctx.currentTime+i*.13);
+gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.13+.22);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start(ctx.currentTime+i*.13);
+osc.stop(ctx.currentTime+i*.13+.23);
+});
+}catch(e){}
 }
+
+function stars(){
+const emojis=["⭐","🌟","✨","🎉"];
+for(let i=0;i<20;i++){
+const s=document.createElement("div");
+s.className="star";
+s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+s.style.left=Math.random()*100+"vw";
+s.style.animationDelay=Math.random()*.8+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),3500);
+}
+}
+
+function medal(score){
+if(score>=180)return["🥇","مدال طلایی","نابغه دنیای انرژی"];
+if(score>=140)return["🥈","مدال نقره‌ای","دانشمند پرتلاش"];
+if(score>=100)return["🥉","مدال برنزی","کاشف انرژی"];
+return["🌱","جوانه دانش","دانشمند آینده"];
+}
+
+function begin(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+showQuestion();
+}
+
 function showQuestion(){
- answered=false;
- const data=lessons[lessonIndex].q[questionIndex];
- document.getElementById('lessonName').textContent=lessons[lessonIndex].name;
- document.getElementById('counter').textContent=`سؤال ${questionIndex+1} از ۱۵`;
- document.getElementById('bar').style.width=(questionIndex/15*100)+'%';
- document.getElementById('question').textContent=data[0];
- document.getElementById('feedback').textContent='';
- document.getElementById('next').disabled=true;
- document.getElementById('next').textContent=questionIndex===14?'پایان مرحله 🏆':'سؤال بعدی ⬅️';
- const box=document.getElementById('options');
- box.innerHTML='';
- data[1].forEach((choice,index)=>{
-  const b=document.createElement('button');
-  b.className='option';
-  b.textContent=['الف','ب','ج','د'][index]+' ـ '+choice;
-  b.onclick=()=>choose(index,b);
-  box.appendChild(b);
- });
+locked=false;
+let q=questions[index];
+document.getElementById("number").innerText="سؤال "+(index+1)+" از ۴۰";
+document.getElementById("score").innerText="⭐ امتیاز: "+score;
+document.getElementById("fill").style.width=(index/40*100)+"%";
+document.getElementById("chapter").innerText=
+q.c===3?"📘 فصل سوم: انواع انرژی‌ها و سوخت‌ها":"📗 فصل چهارم: انرژی الکتریکی";
+document.getElementById("question").innerText=q.q;
+document.getElementById("feedback").className="feedback";
+document.getElementById("feedback").innerHTML="";
+document.getElementById("next").style.display="none";
+
+let box=document.getElementById("options");
+box.innerHTML="";
+q.o.forEach((op,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.innerText=String.fromCharCode(65+i)+" ـ "+op;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
 }
-function choose(index,button){
- if(answered)return;
- const data=lessons[lessonIndex].q[questionIndex];
- const buttons=[...document.querySelectorAll('.option')];
- if(index===data[2]){
-  answered=true; score++;
-  button.classList.add('correct');
-  buttons.forEach(b=>b.disabled=true);
-  document.getElementById('feedback').textContent='🌟 آفرین! پاسخ درست است.';
-  document.getElementById('next').disabled=false;
- }else{
-  button.classList.add('wrong');
-  button.disabled=true;
-  document.getElementById('feedback').textContent='😊 دوباره فکر کن! هنوز می‌توانی جواب درست را پیدا کنی.';
- }
+
+function answer(choice){
+if(locked)return;
+locked=true;
+let q=questions[index];
+let buttons=document.querySelectorAll(".option");
+buttons.forEach(b=>b.disabled=true);
+buttons[q.a].classList.add("correct");
+let f=document.getElementById("feedback");
+
+if(choice===q.a){
+score+=5;
+correct++;
+sound("good");
+stars();
+f.className="feedback good";
+f.innerHTML="🎉 آفرین! پاسخ درست است.<br>⭐ ۵ امتیاز گرفتی!<br>"+q.e;
+}else{
+wrong++;
+sound("bad");
+buttons[choice].classList.add("wrong");
+f.className="feedback bad";
+f.innerHTML="❌ پاسخ نادرست است.<br>✅ پاسخ صحیح: <b>"+q.o[q.a]+"</b><br>"+q.e+"<br>این پاسخ دیگر قابل تغییر نیست.";
 }
-function advance(){
- if(!answered)return;
- if(questionIndex===14){
-  document.getElementById('game').classList.add('hidden');
-  document.getElementById('finish').classList.remove('hidden');
-  document.getElementById('result').textContent=`⭐ امتیاز تو: ${score} از ۱۵`;
-  return;
- }
- questionIndex++;
- showQuestion();
+
+document.getElementById("score").innerText="⭐ امتیاز: "+score;
+document.getElementById("next").style.display="inline-block";
+document.getElementById("next").innerText=
+index===39?"مشاهده نتیجه نهایی 🏆":"سؤال بعدی ➜";
 }
-function goHome(){
- document.getElementById('game').classList.add('hidden');
- document.getElementById('finish').classList.add('hidden');
- document.getElementById('home').classList.remove('hidden');
+
+function goNext(){
+if(!locked)return;
+index++;
+if(index<40)showQuestion();
+else finish();
 }
+
+function finish(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("finish").classList.remove("hidden");
+document.getElementById("fill").style.width="100%";
+
+const award=medal(score);
+
+document.getElementById("result").innerHTML=
+`<div class="medal">${award[0]}</div>
+<h2>${award[1]}</h2>
+<div class="level">${award[2]}</div>
+⭐ امتیاز: ${score} از ۲۰۰<br>
+✅ پاسخ درست: ${correct} از ۴۰<br>
+❌ پاسخ نادرست: ${wrong} از ۴۰`;
+
+let msg=score>=180?"🏆 فوق‌العاده! تو قهرمان دنیای انرژی هستی!":
+score>=140?"🌟 آفرین! دانشمند پرتلاشی هستی!":
+score>=100?"👏 خوب بود! به تلاشت ادامه بده!":
+"❤️ تلاش تو ارزشمند است. درس‌ها را دوباره مرور کن.";
+
+document.getElementById("message").innerText=msg;
+stars();
+sound("good");
+}
+
+// جلوگیری از برگشت با دکمه مرورگر
+history.pushState(null,"",location.href);
+window.addEventListener("popstate",()=>{
+history.pushState(null,"",location.href);
+});
 </script>
 </body>
 </html>
