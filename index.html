@@ -1,6 +1,594 @@
 
 <!DOCTYPE html>
+<html lang="fa" dir="rtl"
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقه بزرگ علوم چهارم | مهین سرحدی</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:16px;min-height:100vh;
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#d9f4ff,#eadcff,#fff1d6);
+display:flex;justify-content:center;align-items:center;color:#28334a
+}
+.card{
+width:100%;max-width:740px;background:white;padding:25px;
+border-radius:25px;box-shadow:0 10px 35px #5553;text-align:center
+}
+h1{color:#7544bd;font-size:25px}
+.hero{font-size:58px}
+.hidden{display:none!important}
+p{line-height:2}
+.teacher{
+background:#fff0d6;color:#7042bd;padding:14px;
+border-radius:15px;line-height:2;font-weight:bold;margin:15px 0
+}
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.stats span{background:#f0e9ff;padding:12px;border-radius:12px;font-weight:bold}
+.bar{height:13px;background:#eee;border-radius:20px;margin:20px 0;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#24c6dc,#7950d2);transition:.3s}
+.chapter{color:#7445b9;font-weight:bold;margin:15px}
+.question{background:#f2efff;padding:22px;border-radius:18px;font-size:19px;font-weight:bold;line-height:2;margin:20px 0}
+.options{display:grid;gap:12px}
+.option{
+padding:15px;border:2px solid #ded5f5;background:white;
+border-radius:14px;font-size:16px;font-family:inherit;
+cursor:pointer;line-height:1.8;transition:.2s
+}
+.option:hover:not(:disabled){background:#eee5ff;border-color:#8051ca}
+.option:disabled{cursor:default}
+.correct{background:#c9f5d6!important;border:2px solid #199747!important;color:#12632e;font-weight:bold}
+.wrong{background:#ffdada!important;border:2px solid #df4040!important;color:#a21c1c}
+.feedback{display:none;padding:17px;border-radius:15px;margin-top:18px;line-height:2}
+.good{display:block;background:#ddf8e6;color:#146a35}
+.bad{display:block;background:#ffe5e5;color:#a32323}
+button.next,.start{
+background:#7042bd;color:white;border:0;border-radius:14px;
+padding:15px 28px;font-size:17px;cursor:pointer;font-family:inherit;margin-top:20px
+}
+.next{display:none}
+.result{font-size:19px;line-height:2.4;color:#6940ae;font-weight:bold}
+.footer{font-size:12px;color:#999;margin-top:25px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(600deg);opacity:0}}
+.medal{font-size:85px;animation:bounce 1s infinite}
+.star{position:fixed;top:-30px;z-index:9999;pointer-events:none;font-size:25px;animation:fall 3s linear forwards}
+.level{background:#fff3cd;padding:12px;border-radius:15px;color:#815400;font-weight:bold;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div id="start">
+<div class="hero">⚡🌞🔋</div>
+<h1>مسابقه بزرگ دانشمندان کوچک</h1>
+
+<div class="teacher">
+آموزگار: مهین سرحدی 🌸<br>
+مدرسه: علی دهقانیان 🏫
+</div>
+
+<p>سلام قهرمان کوچولو! 🌟</p>
+<p>آماده‌ای در دنیای انرژی ماجراجویی کنی؟</p>
+<p>📚 علوم پایه چهارم دبستان</p>
+<p>📝 ۴۰ سؤال از فصل سوم و چهارم</p>
+<p>⭐ هر پاسخ درست ۵ امتیاز</p>
+<p>🏆 نمره نهایی از ۲۰۰</p>
+<p>هر سؤال فقط یک بار قابل پاسخ‌گویی است.</p>
+<button class="start" onclick="begin()">شروع مسابقه 🚀</button>
+</div>
+
+<div id="quiz" class="hidden">
+<h1>⚡ چالش دانشمندان کوچک</h1>
+<div class="teacher">آموزگار: مهین سرحدی | مدرسه: علی دهقانیان</div>
+<div class="stats">
+<span id="number"></span>
+<span id="score">⭐ امتیاز: ۰</span>
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="chapter" id="chapter"></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div id="feedback" class="feedback"></div>
+<button id="next" class="next" onclick="goNext()">سؤال بعدی ➜</button>
+</div>
+
+<div id="finish" class="hidden">
+<div class="hero">🏆🎉🌟</div>
+<h1>آفرین! مسابقه تمام شد</h1>
+<div class="teacher">آموزگار: مهین سرحدی | مدرسه: علی دهقانیان</div>
+<div class="result" id="result"></div>
+<p id="message"></p>
+<p>تو یک دانشمند کوچک و پرتلاشی! ❤️</p>
+</div>
+
+<div class="footer">بازی آموزشی علوم چهارم دبستان | طراحی و اجرا: مهین سرحدی</div>
+</div>
+
+<script>
+const questions = [
+{c:3,q:"۱. کدام گزینه نمونه‌ای از انرژی نورانی است؟",o:["صدای زنگ","نور خورشید","گرمای بخاری","حرکت توپ"],a:1,e:"نور خورشید نمونه‌ای از انرژی نورانی است."},
+{c:3,q:"۲. کدام مورد نمونه انرژی صوتی است؟",o:["صدای زنگ مدرسه","نور چراغ","گرمای آتش","حرکت خودرو"],a:0,e:"صدای زنگ نوعی انرژی صوتی است."},
+{c:3,q:"۳. کدام یک از سوخت‌های فسیلی است؟",o:["نور خورشید","باد","نفت","آب جاری"],a:2,e:"نفت یکی از سوخت‌های فسیلی است."},
+{c:3,q:"۴. کدام سوخت از بقایای جانداران قدیمی در زیر زمین به وجود آمده است؟",o:["زغال‌سنگ","باد","نور خورشید","آب"],a:0,e:"زغال‌سنگ از سوخت‌های فسیلی است."},
+{c:3,q:"۵. کدام مورد منبع انرژی تجدیدپذیر است؟",o:["نفت","گاز طبیعی","زغال‌سنگ","خورشید"],a:3,e:"انرژی خورشید تجدیدپذیر است."},
+{c:3,q:"۶. کدام انرژی تجدیدناپذیر است؟",o:["باد","خورشید","نفت","انرژی آب جاری"],a:2,e:"نفت منبعی تجدیدناپذیر است."},
+{c:3,q:"۷. کدام گزینه نمونه‌ای از انرژی تجدیدپذیر است؟",o:["گاز طبیعی","زغال‌سنگ","نفت","باد"],a:3,e:"باد منبعی تجدیدپذیر برای تولید انرژی است."},
+{c:3,q:"۸. کدام وسیله انرژی خورشید را به برق تبدیل می‌کند؟",o:["صفحه خورشیدی","بخاری نفتی","چراغ نفتی","زغال‌سنگ"],a:0,e:"صفحه خورشیدی نور خورشید را به انرژی الکتریکی تبدیل می‌کند."},
+{c:3,q:"۹. از سوختن بنزین در خودرو چه نوع انرژی‌ای برای حرکت خودرو فراهم می‌شود؟",o:["انرژی حرکتی","فقط نورانی","فقط صوتی","انرژی آب"],a:0,e:"انرژی شیمیایی بنزین به انرژی حرکتی تبدیل می‌شود."},
+{c:3,q:"۱۰. کدام کار باعث آلودگی بیشتر هوا می‌شود؟",o:["استفاده از انرژی خورشیدی","سوزاندن سوخت‌های فسیلی","استفاده از باد","خاموش کردن چراغ اضافی"],a:1,e:"سوزاندن سوخت‌های فسیلی می‌تواند هوا را آلوده کند."},
+{c:3,q:"۱۱. کدام گزینه از کاربردهای انرژی باد است؟",o:["چرخاندن توربین بادی","ساخت کاغذ","تولید زغال‌سنگ","ساخت پلاستیک"],a:0,e:"باد می‌تواند توربین را بچرخاند و برق تولید کند."},
+{c:3,q:"۱۲. کدام کار برای صرفه‌جویی در مصرف انرژی مناسب است؟",o:["روشن گذاشتن چراغ‌ها","باز گذاشتن در یخچال","خاموش کردن چراغ اضافی","روشن گذاشتن تلویزیون"],a:2,e:"خاموش کردن وسایل غیرضروری از هدررفت انرژی جلوگیری می‌کند."},
+{c:3,q:"۱۳. کدام گزینه نمونه انرژی گرمایی است؟",o:["گرمای بخاری","صدای بلندگو","نور ماه","حرکت توپ"],a:0,e:"بخاری انرژی گرمایی تولید می‌کند."},
+{c:3,q:"۱۴. برای پخت غذا در اجاق گاز از چه چیزی استفاده می‌شود؟",o:["گاز طبیعی","نور ماه","باد","آب"],a:0,e:"گاز طبیعی یکی از سوخت‌های مورد استفاده در اجاق گاز است."},
+{c:3,q:"۱۵. کدام مورد به حفظ منابع سوخت‌های فسیلی کمک می‌کند؟",o:["مصرف بی‌رویه بنزین","استفاده بیهوده از خودرو","استفاده از وسایل حمل‌ونقل عمومی","روشن گذاشتن خودرو هنگام توقف"],a:2,e:"حمل‌ونقل عمومی مصرف سوخت را کاهش می‌دهد."},
+{c:3,q:"۱۶. انرژی ذخیره شده در مواد غذایی چه نوع انرژی است؟",o:["شیمیایی","صوتی","نورانی","حرکتی"],a:0,e:"مواد غذایی دارای انرژی شیمیایی هستند."},
+{c:3,q:"۱۷. کدام گزینه نمونه تبدیل انرژی الکتریکی به حرارتی است؟",o:["اتو برقی","بلندگو","دوچرخه","آینه"],a:0,e:"اتو برقی انرژی الکتریکی را به گرما تبدیل می‌کند."},
+{c:3,q:"۱۸. چرا باید در مصرف سوخت‌های فسیلی صرفه‌جویی کنیم؟",o:["چون منابع محدودی هستند","چون به سرعت تولید می‌شوند","چون هیچ کاربردی ندارند","چون نور تولید نمی‌کنند"],a:0,e:"سوخت‌های فسیلی تجدیدناپذیر هستند و منابع آن‌ها محدود است."},
+{c:3,q:"۱۹. کدام رفتار در مصرف انرژی درست است؟",o:["باز گذاشتن پنجره هنگام روشن بودن بخاری","تنظیم مناسب دمای خانه","روشن گذاشتن همه چراغ‌ها","استفاده بی‌دلیل از خودرو"],a:1,e:"تنظیم مناسب دمای خانه از هدررفت انرژی جلوگیری می‌کند."},
+{c:3,q:"۲۰. کدام مورد نمونه استفاده درست از نور طبیعی است؟",o:["روشن کردن چراغ در روز روشن","استفاده از نور خورشید در طول روز","پوشاندن همه پنجره‌ها","روشن گذاشتن چراغ در اتاق خالی"],a:1,e:"استفاده از نور روز می‌تواند مصرف برق را کاهش دهد."},
+
+{c:4,q:"۲۱. کدام وسیله انرژی الکتریکی را به نور تبدیل می‌کند؟",o:["لامپ","بلندگو","کتاب","خط‌کش"],a:0,e:"لامپ انرژی الکتریکی را به نور و مقداری گرما تبدیل می‌کند."},
+{c:4,q:"۲۲. اجزای اصلی یک مدار الکتریکی ساده کدام‌اند؟",o:["باتری، سیم و لامپ","کاغذ، مداد و پاک‌کن","آب، خاک و سنگ","کتاب و دفتر"],a:0,e:"باتری، سیم و لامپ از اجزای مدار ساده هستند."},
+{c:4,q:"۲۳. برای روشن شدن لامپ، مدار باید چگونه باشد؟",o:["باز","بسته","قطع شده","بدون باتری"],a:1,e:"در مدار بسته مسیر عبور جریان کامل است."},
+{c:4,q:"۲۴. وظیفه کلید در مدار چیست؟",o:["تولید برق","باز و بسته کردن مدار","تولید نور خورشید","ساخت باتری"],a:1,e:"کلید برای قطع و وصل کردن جریان استفاده می‌شود."},
+{c:4,q:"۲۵. کدام ماده رسانای الکتریکی است؟",o:["پلاستیک","چوب خشک","مس","لاستیک"],a:2,e:"مس فلزی رساناست و جریان الکتریکی را عبور می‌دهد."},
+{c:4,q:"۲۶. کدام ماده نارسانای الکتریکی است؟",o:["آهن","مس","آلومینیوم","پلاستیک"],a:3,e:"پلاستیک در شرایط معمول نارسانای الکتریکی است."},
+{c:4,q:"۲۷. در مدار متوالی، لامپ‌ها چگونه قرار می‌گیرند؟",o:["پشت سر هم در یک مسیر","در شاخه‌های جداگانه","بدون سیم","بدون باتری"],a:0,e:"در مدار متوالی اجزا در یک مسیر قرار می‌گیرند."},
+{c:4,q:"۲۸. در مدار موازی، لامپ‌ها چگونه به هم متصل می‌شوند؟",o:["فقط پشت سر هم","در شاخه‌های جداگانه","بدون سیم","بدون منبع برق"],a:1,e:"در مدار موازی هر لامپ در شاخه‌ای جداگانه قرار می‌گیرد."},
+{c:4,q:"۲۹. اگر یکی از لامپ‌های مدار متوالی بسوزد، چه اتفاقی می‌افتد؟",o:["لامپ دیگر هم خاموش می‌شود","لامپ دیگر پرنورتر می‌شود","باتری شارژ می‌شود","هیچ تغییری نمی‌کند"],a:0,e:"در مدار متوالی با قطع مسیر مشترک، همه لامپ‌ها خاموش می‌شوند."},
+{c:4,q:"۳۰. اگر یکی از لامپ‌های مدار موازی بسوزد، لامپ دیگر چه وضعی دارد؟",o:["حتماً خاموش می‌شود","می‌تواند روشن بماند","باتری از بین می‌رود","سیم ناپدید می‌شود"],a:1,e:"در مدار موازی مسیر لامپ‌ها جداست؛ بنابراین لامپ دیگر می‌تواند روشن بماند."},
+{c:4,q:"۳۱. اگر سیم مدار قطع شود چه اتفاقی می‌افتد؟",o:["لامپ خاموش می‌شود","لامپ پرنورتر می‌شود","باتری بزرگ می‌شود","سیم تبدیل به لامپ می‌شود"],a:0,e:"با قطع سیم، مسیر جریان کامل نیست و لامپ خاموش می‌شود."},
+{c:4,q:"۳۲. کدام وسیله منبع انرژی در مدار ساده است؟",o:["لامپ","باتری","کلید","سیم"],a:1,e:"باتری انرژی لازم برای کار مدار را فراهم می‌کند."},
+{c:4,q:"۳۳. کدام گزینه درباره مدار موازی درست است؟",o:["یک مسیر دارد","چند شاخه دارد","هیچ سیمی ندارد","باتری ندارد"],a:1,e:"مدار موازی چند شاخه برای عبور جریان دارد."},
+{c:4,q:"۳۴. کدام گزینه درباره مدار متوالی درست است؟",o:["چند مسیر جدا دارد","یک مسیر برای عبور جریان دارد","بدون سیم است","بدون لامپ است"],a:1,e:"در مدار متوالی اجزا در یک مسیر مشترک قرار دارند."},
+{c:4,q:"۳۵. چرا روکش سیم برق را از پلاستیک می‌سازند؟",o:["چون رساناست","چون نارساناست و از تماس با سیم جلوگیری می‌کند","چون نور تولید می‌کند","چون باتری است"],a:1,e:"پلاستیک نارسانا است و از تماس مستقیم با بخش رسانای سیم جلوگیری می‌کند."},
+{c:4,q:"۳۶. اگر کلید مدار باز باشد، لامپ چه وضعیتی دارد؟",o:["روشن می‌شود","خاموش می‌ماند","پرنورتر می‌شود","می‌چرخد"],a:1,e:"در مدار باز جریان برقرار نمی‌شود."},
+{c:4,q:"۳۷. کدام وسیله می‌تواند انرژی الکتریکی را به انرژی صوتی تبدیل کند؟",o:["بلندگو","اتو","آینه","مداد"],a:0,e:"بلندگو انرژی الکتریکی را به صوت تبدیل می‌کند."},
+{c:4,q:"۳۸. کدام کار هنگام استفاده از برق خطرناک است؟",o:["استفاده از وسایل سالم","دست زدن به پریز با دست خیس","خاموش کردن چراغ اضافی","کمک گرفتن از بزرگ‌ترها"],a:1,e:"دست زدن به وسایل برقی با دست خیس خطر برق‌گرفتگی دارد."},
+{c:4,q:"۳۹. اگر بخواهیم با سوختن یک لامپ، لامپ دیگر روشن بماند، کدام مدار مناسب‌تر است؟",o:["مدار متوالی","مدار موازی","مدار باز","مدار قطع‌شده"],a:1,e:"در مدار موازی هر لامپ شاخه جداگانه دارد."},
+{c:4,q:"۴۰. کدام گزینه تفاوت اصلی مدار متوالی و موازی را نشان می‌دهد؟",o:["متوالی یک مسیر و موازی چند شاخه دارد","هر دو بدون سیم هستند","موازی باتری ندارد","متوالی همیشه چند شاخه دارد"],a:0,e:"مدار متوالی یک مسیر مشترک و مدار موازی چند شاخه دارد."}
+];
+
+let index=0,score=0,correct=0,wrong=0,locked=false;
+
+function sound(type){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+const ctx=new AC();
+const notes=type==="good"?[523,659,784,1046]:[330,260];
+notes.forEach((freq,i)=>{
+const osc=ctx.createOscillator(),gain=ctx.createGain();
+osc.frequency.value=freq;
+osc.type="sine";
+gain.gain.setValueAtTime(.12,ctx.currentTime+i*.13);
+gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.13+.22);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start(ctx.currentTime+i*.13);
+osc.stop(ctx.currentTime+i*.13+.23);
+});
+setTimeout(()=>ctx.close(),1200);
+}catch(e){}
+}
+
+function stars(){
+const emojis=["⭐","🌟","✨","🎉"];
+for(let i=0;i<20;i++){
+const s=document.createElement("div");
+s.className="star";
+s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+s.style.left=Math.random()*100+"vw";
+s.style.animationDelay=Math.random()*.8+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),3500);
+}
+}
+
+function medal(score){
+if(score>=180)return["🥇","مدال طلایی","نابغه دنیای انرژی"];
+if(score>=140)return["🥈","مدال نقره‌ای","دانشمند پرتلاش"];
+if(score>=100)return["🥉","مدال برنزی","کاشف انرژی"];
+return["🌱","جوانه دانش","دانشمند آینده"];
+}
+
+function begin(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+locked=false;
+let q=questions[index];
+document.getElementById("number").innerText="سؤال "+(index+1)+" از ۴۰";
+document.getElementById("score").innerText="⭐ امتیاز: "+score;
+document.getElementById("fill").style.width=(index/40*100)+"%";
+document.getElementById("chapter").innerText=
+q.c===3?"📘 فصل سوم: انواع انرژی‌ها و سوخت‌ها":"📗 فصل چهارم: انرژی الکتریکی";
+document.getElementById("question").innerText=q.q;
+document.getElementById("feedback").className="feedback";
+document.getElementById("feedback").innerHTML="";
+document.getElementById("next").style.display="none";
+
+let box=document.getElementById("options");
+box.innerHTML="";
+q.o.forEach((op,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.innerText=String.fromCharCode(65+i)+" ـ "+op;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
+}
+
+function answer(choice){
+if(locked)return;
+locked=true;
+let q=questions[index];
+let buttons=document.querySelectorAll(".option");
+buttons.forEach(b=>b.disabled=true);
+buttons[q.a].classList.add("correct");
+let f=document.getElementById("feedback");
+
+if(choice===q.a){
+score+=5;
+correct++;
+sound("good");
+stars();
+f.className="feedback good";
+f.innerHTML="🎉 آفرین! پاسخ درست است.<br>⭐ ۵ امتیاز گرفتی!<br>"+q.e;
+}else{
+wrong++;
+sound("bad");
+buttons[choice].classList.add("wrong");
+f.className="feedback bad";
+f.innerHTML="❌ پاسخ نادرست است.<br>✅ پاسخ صحیح: <b>"+q.o[q.a]+"</b><br>"+q.e+"<br>این پاسخ دیگر قابل تغییر نیست.";
+}
+
+document.getElementById("score").innerText="⭐ امتیاز: "+score;
+document.getElementById("next").style.display="inline-block";
+document.getElementById("next").innerText=
+index===39?"مشاهده نتیجه نهایی 🏆":"سؤال بعدی ➜";
+}
+
+function goNext(){
+if(!locked)return;
+index++;
+if(index<40)showQuestion();
+else finish();
+}
+
+function finish(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("finish").classList.remove("hidden");
+document.getElementById("fill").style.width="100%";
+const award=medal(score);
+
+document.getElementById("result").innerHTML=
+`<div class="medal">${award[0]}</div>
+<h2>${award[1]}</h2>
+<div class="level">${award[2]}</div>
+⭐ امتیاز: ${score} از ۲۰۰<br>
+✅ پاسخ درست: ${correct} از ۴۰<br>
+❌ پاسخ نادرست: ${wrong} از ۴۰`;
+
+document.getElementById("message").innerText=
+score>=180?"🏆 فوق‌العاده! تو قهرمان دنیای انرژی هستی!":
+score>=140?"🌟 آفرین! دانشمند پرتلاشی هستی!":
+score>=100?"👏 خوب بود! به تلاشت ادامه بده!":
+"❤️ تلاش تو ارزشمند است. درس‌ها را دوباره مرور کن.";
+
+stars();
+sound("good");
+}
+
+history.pushState(null,"",location.href);
+window.addEventListener("popstate",()=>{
+history.pushState(null,"",location.href);
+});
+</script>
+</body>
+</html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقه بزرگ علوم چهارم | مهین سرحدی</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:16px;min-height:100vh;
+font-family:Tahoma,sans-serif;
+background:linear-gradient(135deg,#d9f4ff,#eadcff,#fff1d6);
+display:flex;justify-content:center;align-items:center;color:#28334a
+}
+.card{
+width:100%;max-width:740px;background:white;padding:25px;
+border-radius:25px;box-shadow:0 10px 35px #5553;text-align:center
+}
+h1{color:#7544bd;font-size:25px}
+.hero{font-size:58px}
+.hidden{display:none!important}
+p{line-height:2}
+.teacher{
+background:#fff0d6;color:#7042bd;padding:14px;
+border-radius:15px;line-height:2;font-weight:bold;margin:15px 0
+}
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.stats span{background:#f0e9ff;padding:12px;border-radius:12px;font-weight:bold}
+.bar{height:13px;background:#eee;border-radius:20px;margin:20px 0;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#24c6dc,#7950d2);transition:.3s}
+.chapter{color:#7445b9;font-weight:bold;margin:15px}
+.question{background:#f2efff;padding:22px;border-radius:18px;font-size:19px;font-weight:bold;line-height:2;margin:20px 0}
+.options{display:grid;gap:12px}
+.option{
+padding:15px;border:2px solid #ded5f5;background:white;
+border-radius:14px;font-size:16px;font-family:inherit;
+cursor:pointer;line-height:1.8;transition:.2s
+}
+.option:hover:not(:disabled){background:#eee5ff;border-color:#8051ca}
+.option:disabled{cursor:default}
+.correct{background:#c9f5d6!important;border:2px solid #199747!important;color:#12632e;font-weight:bold}
+.wrong{background:#ffdada!important;border:2px solid #df4040!important;color:#a21c1c}
+.feedback{display:none;padding:17px;border-radius:15px;margin-top:18px;line-height:2}
+.good{display:block;background:#ddf8e6;color:#146a35}
+.bad{display:block;background:#ffe5e5;color:#a32323}
+button.next,.start{
+background:#7042bd;color:white;border:0;border-radius:14px;
+padding:15px 28px;font-size:17px;cursor:pointer;font-family:inherit;margin-top:20px
+}
+.next{display:none}
+.result{font-size:19px;line-height:2.4;color:#6940ae;font-weight:bold}
+.footer{font-size:12px;color:#999;margin-top:25px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(600deg);opacity:0}}
+.medal{font-size:85px;animation:bounce 1s infinite}
+.star{position:fixed;top:-30px;z-index:9999;pointer-events:none;font-size:25px;animation:fall 3s linear forwards}
+.level{background:#fff3cd;padding:12px;border-radius:15px;color:#815400;font-weight:bold;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div id="start">
+<div class="hero">⚡🌞🔋</div>
+<h1>مسابقه بزرگ دانشمندان کوچک</h1>
+
+<div class="teacher">
+آموزگار: مهین سرحدی 🌸<br>
+مدرسه: علی دهقانیان 🏫
+</div>
+
+<p>سلام قهرمان کوچولو! 🌟</p>
+<p>آماده‌ای در دنیای انرژی ماجراجویی کنی؟</p>
+<p>📚 علوم پایه چهارم دبستان</p>
+<p>📝 ۴۰ سؤال از فصل سوم و چهارم</p>
+<p>⭐ هر پاسخ درست ۵ امتیاز</p>
+<p>🏆 نمره نهایی از ۲۰۰</p>
+<p>هر سؤال فقط یک بار قابل پاسخ‌گویی است.</p>
+<button class="start" onclick="begin()">شروع مسابقه 🚀</button>
+</div>
+
+<div id="quiz" class="hidden">
+<h1>⚡ چالش دانشمندان کوچک</h1>
+<div class="teacher">آموزگار: مهین سرحدی | مدرسه: علی دهقانیان</div>
+<div class="stats">
+<span id="number"></span>
+<span id="score">⭐ امتیاز: ۰</span>
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="chapter" id="chapter"></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div id="feedback" class="feedback"></div>
+<button id="next" class="next" onclick="goNext()">سؤال بعدی ➜</button>
+</div>
+
+<div id="finish" class="hidden">
+<div class="hero">🏆🎉🌟</div>
+<h1>آفرین! مسابقه تمام شد</h1>
+<div class="teacher">آموزگار: مهین سرحدی | مدرسه: علی دهقانیان</div>
+<div class="result" id="result"></div>
+<p id="message"></p>
+<p>تو یک دانشمند کوچک و پرتلاشی! ❤️</p>
+</div>
+
+<div class="footer">بازی آموزشی علوم چهارم دبستان | طراحی و اجرا: مهین سرحدی</div>
+</div>
+
+<script>
+const questions = [
+{c:3,q:"۱. کدام گزینه نمونه‌ای از انرژی نورانی است؟",o:["صدای زنگ","نور خورشید","گرمای بخاری","حرکت توپ"],a:1,e:"نور خورشید نمونه‌ای از انرژی نورانی است."},
+{c:3,q:"۲. کدام مورد نمونه انرژی صوتی است؟",o:["صدای زنگ مدرسه","نور چراغ","گرمای آتش","حرکت خودرو"],a:0,e:"صدای زنگ نوعی انرژی صوتی است."},
+{c:3,q:"۳. کدام یک از سوخت‌های فسیلی است؟",o:["نور خورشید","باد","نفت","آب جاری"],a:2,e:"نفت یکی از سوخت‌های فسیلی است."},
+{c:3,q:"۴. کدام سوخت از بقایای جانداران قدیمی در زیر زمین به وجود آمده است؟",o:["زغال‌سنگ","باد","نور خورشید","آب"],a:0,e:"زغال‌سنگ از سوخت‌های فسیلی است."},
+{c:3,q:"۵. کدام مورد منبع انرژی تجدیدپذیر است؟",o:["نفت","گاز طبیعی","زغال‌سنگ","خورشید"],a:3,e:"انرژی خورشید تجدیدپذیر است."},
+{c:3,q:"۶. کدام انرژی تجدیدناپذیر است؟",o:["باد","خورشید","نفت","انرژی آب جاری"],a:2,e:"نفت منبعی تجدیدناپذیر است."},
+{c:3,q:"۷. کدام گزینه نمونه‌ای از انرژی تجدیدپذیر است؟",o:["گاز طبیعی","زغال‌سنگ","نفت","باد"],a:3,e:"باد منبعی تجدیدپذیر برای تولید انرژی است."},
+{c:3,q:"۸. کدام وسیله انرژی خورشید را به برق تبدیل می‌کند؟",o:["صفحه خورشیدی","بخاری نفتی","چراغ نفتی","زغال‌سنگ"],a:0,e:"صفحه خورشیدی نور خورشید را به انرژی الکتریکی تبدیل می‌کند."},
+{c:3,q:"۹. از سوختن بنزین در خودرو چه نوع انرژی‌ای برای حرکت خودرو فراهم می‌شود؟",o:["انرژی حرکتی","فقط نورانی","فقط صوتی","انرژی آب"],a:0,e:"انرژی شیمیایی بنزین به انرژی حرکتی تبدیل می‌شود."},
+{c:3,q:"۱۰. کدام کار باعث آلودگی بیشتر هوا می‌شود؟",o:["استفاده از انرژی خورشیدی","سوزاندن سوخت‌های فسیلی","استفاده از باد","خاموش کردن چراغ اضافی"],a:1,e:"سوزاندن سوخت‌های فسیلی می‌تواند هوا را آلوده کند."},
+{c:3,q:"۱۱. کدام گزینه از کاربردهای انرژی باد است؟",o:["چرخاندن توربین بادی","ساخت کاغذ","تولید زغال‌سنگ","ساخت پلاستیک"],a:0,e:"باد می‌تواند توربین را بچرخاند و برق تولید کند."},
+{c:3,q:"۱۲. کدام کار برای صرفه‌جویی در مصرف انرژی مناسب است؟",o:["روشن گذاشتن چراغ‌ها","باز گذاشتن در یخچال","خاموش کردن چراغ اضافی","روشن گذاشتن تلویزیون"],a:2,e:"خاموش کردن وسایل غیرضروری از هدررفت انرژی جلوگیری می‌کند."},
+{c:3,q:"۱۳. کدام گزینه نمونه انرژی گرمایی است؟",o:["گرمای بخاری","صدای بلندگو","نور ماه","حرکت توپ"],a:0,e:"بخاری انرژی گرمایی تولید می‌کند."},
+{c:3,q:"۱۴. برای پخت غذا در اجاق گاز از چه چیزی استفاده می‌شود؟",o:["گاز طبیعی","نور ماه","باد","آب"],a:0,e:"گاز طبیعی یکی از سوخت‌های مورد استفاده در اجاق گاز است."},
+{c:3,q:"۱۵. کدام مورد به حفظ منابع سوخت‌های فسیلی کمک می‌کند؟",o:["مصرف بی‌رویه بنزین","استفاده بیهوده از خودرو","استفاده از وسایل حمل‌ونقل عمومی","روشن گذاشتن خودرو هنگام توقف"],a:2,e:"حمل‌ونقل عمومی مصرف سوخت را کاهش می‌دهد."},
+{c:3,q:"۱۶. انرژی ذخیره شده در مواد غذایی چه نوع انرژی است؟",o:["شیمیایی","صوتی","نورانی","حرکتی"],a:0,e:"مواد غذایی دارای انرژی شیمیایی هستند."},
+{c:3,q:"۱۷. کدام گزینه نمونه تبدیل انرژی الکتریکی به حرارتی است؟",o:["اتو برقی","بلندگو","دوچرخه","آینه"],a:0,e:"اتو برقی انرژی الکتریکی را به گرما تبدیل می‌کند."},
+{c:3,q:"۱۸. چرا باید در مصرف سوخت‌های فسیلی صرفه‌جویی کنیم؟",o:["چون منابع محدودی هستند","چون به سرعت تولید می‌شوند","چون هیچ کاربردی ندارند","چون نور تولید نمی‌کنند"],a:0,e:"سوخت‌های فسیلی تجدیدناپذیر هستند و منابع آن‌ها محدود است."},
+{c:3,q:"۱۹. کدام رفتار در مصرف انرژی درست است؟",o:["باز گذاشتن پنجره هنگام روشن بودن بخاری","تنظیم مناسب دمای خانه","روشن گذاشتن همه چراغ‌ها","استفاده بی‌دلیل از خودرو"],a:1,e:"تنظیم مناسب دمای خانه از هدررفت انرژی جلوگیری می‌کند."},
+{c:3,q:"۲۰. کدام مورد نمونه استفاده درست از نور طبیعی است؟",o:["روشن کردن چراغ در روز روشن","استفاده از نور خورشید در طول روز","پوشاندن همه پنجره‌ها","روشن گذاشتن چراغ در اتاق خالی"],a:1,e:"استفاده از نور روز می‌تواند مصرف برق را کاهش دهد."},
+
+{c:4,q:"۲۱. کدام وسیله انرژی الکتریکی را به نور تبدیل می‌کند؟",o:["لامپ","بلندگو","کتاب","خط‌کش"],a:0,e:"لامپ انرژی الکتریکی را به نور و مقداری گرما تبدیل می‌کند."},
+{c:4,q:"۲۲. اجزای اصلی یک مدار الکتریکی ساده کدام‌اند؟",o:["باتری، سیم و لامپ","کاغذ، مداد و پاک‌کن","آب، خاک و سنگ","کتاب و دفتر"],a:0,e:"باتری، سیم و لامپ از اجزای مدار ساده هستند."},
+{c:4,q:"۲۳. برای روشن شدن لامپ، مدار باید چگونه باشد؟",o:["باز","بسته","قطع شده","بدون باتری"],a:1,e:"در مدار بسته مسیر عبور جریان کامل است."},
+{c:4,q:"۲۴. وظیفه کلید در مدار چیست؟",o:["تولید برق","باز و بسته کردن مدار","تولید نور خورشید","ساخت باتری"],a:1,e:"کلید برای قطع و وصل کردن جریان استفاده می‌شود."},
+{c:4,q:"۲۵. کدام ماده رسانای الکتریکی است؟",o:["پلاستیک","چوب خشک","مس","لاستیک"],a:2,e:"مس فلزی رساناست و جریان الکتریکی را عبور می‌دهد."},
+{c:4,q:"۲۶. کدام ماده نارسانای الکتریکی است؟",o:["آهن","مس","آلومینیوم","پلاستیک"],a:3,e:"پلاستیک در شرایط معمول نارسانای الکتریکی است."},
+{c:4,q:"۲۷. در مدار متوالی، لامپ‌ها چگونه قرار می‌گیرند؟",o:["پشت سر هم در یک مسیر","در شاخه‌های جداگانه","بدون سیم","بدون باتری"],a:0,e:"در مدار متوالی اجزا در یک مسیر قرار می‌گیرند."},
+{c:4,q:"۲۸. در مدار موازی، لامپ‌ها چگونه به هم متصل می‌شوند؟",o:["فقط پشت سر هم","در شاخه‌های جداگانه","بدون سیم","بدون منبع برق"],a:1,e:"در مدار موازی هر لامپ در شاخه‌ای جداگانه قرار می‌گیرد."},
+{c:4,q:"۲۹. اگر یکی از لامپ‌های مدار متوالی بسوزد، چه اتفاقی می‌افتد؟",o:["لامپ دیگر هم خاموش می‌شود","لامپ دیگر پرنورتر می‌شود","باتری شارژ می‌شود","هیچ تغییری نمی‌کند"],a:0,e:"در مدار متوالی با قطع مسیر مشترک، همه لامپ‌ها خاموش می‌شوند."},
+{c:4,q:"۳۰. اگر یکی از لامپ‌های مدار موازی بسوزد، لامپ دیگر چه وضعی دارد؟",o:["حتماً خاموش می‌شود","می‌تواند روشن بماند","باتری از بین می‌رود","سیم ناپدید می‌شود"],a:1,e:"در مدار موازی مسیر لامپ‌ها جداست؛ بنابراین لامپ دیگر می‌تواند روشن بماند."},
+{c:4,q:"۳۱. اگر سیم مدار قطع شود چه اتفاقی می‌افتد؟",o:["لامپ خاموش می‌شود","لامپ پرنورتر می‌شود","باتری بزرگ می‌شود","سیم تبدیل به لامپ می‌شود"],a:0,e:"با قطع سیم، مسیر جریان کامل نیست و لامپ خاموش می‌شود."},
+{c:4,q:"۳۲. کدام وسیله منبع انرژی در مدار ساده است؟",o:["لامپ","باتری","کلید","سیم"],a:1,e:"باتری انرژی لازم برای کار مدار را فراهم می‌کند."},
+{c:4,q:"۳۳. کدام گزینه درباره مدار موازی درست است؟",o:["یک مسیر دارد","چند شاخه دارد","هیچ سیمی ندارد","باتری ندارد"],a:1,e:"مدار موازی چند شاخه برای عبور جریان دارد."},
+{c:4,q:"۳۴. کدام گزینه درباره مدار متوالی درست است؟",o:["چند مسیر جدا دارد","یک مسیر برای عبور جریان دارد","بدون سیم است","بدون لامپ است"],a:1,e:"در مدار متوالی اجزا در یک مسیر مشترک قرار دارند."},
+{c:4,q:"۳۵. چرا روکش سیم برق را از پلاستیک می‌سازند؟",o:["چون رساناست","چون نارساناست و از تماس با سیم جلوگیری می‌کند","چون نور تولید می‌کند","چون باتری است"],a:1,e:"پلاستیک نارسانا است و از تماس مستقیم با بخش رسانای سیم جلوگیری می‌کند."},
+{c:4,q:"۳۶. اگر کلید مدار باز باشد، لامپ چه وضعیتی دارد؟",o:["روشن می‌شود","خاموش می‌ماند","پرنورتر می‌شود","می‌چرخد"],a:1,e:"در مدار باز جریان برقرار نمی‌شود."},
+{c:4,q:"۳۷. کدام وسیله می‌تواند انرژی الکتریکی را به انرژی صوتی تبدیل کند؟",o:["بلندگو","اتو","آینه","مداد"],a:0,e:"بلندگو انرژی الکتریکی را به صوت تبدیل می‌کند."},
+{c:4,q:"۳۸. کدام کار هنگام استفاده از برق خطرناک است؟",o:["استفاده از وسایل سالم","دست زدن به پریز با دست خیس","خاموش کردن چراغ اضافی","کمک گرفتن از بزرگ‌ترها"],a:1,e:"دست زدن به وسایل برقی با دست خیس خطر برق‌گرفتگی دارد."},
+{c:4,q:"۳۹. اگر بخواهیم با سوختن یک لامپ، لامپ دیگر روشن بماند، کدام مدار مناسب‌تر است؟",o:["مدار متوالی","مدار موازی","مدار باز","مدار قطع‌شده"],a:1,e:"در مدار موازی هر لامپ شاخه جداگانه دارد."},
+{c:4,q:"۴۰. کدام گزینه تفاوت اصلی مدار متوالی و موازی را نشان می‌دهد؟",o:["متوالی یک مسیر و موازی چند شاخه دارد","هر دو بدون سیم هستند","موازی باتری ندارد","متوالی همیشه چند شاخه دارد"],a:0,e:"مدار متوالی یک مسیر مشترک و مدار موازی چند شاخه دارد."}
+];
+
+let index=0,score=0,correct=0,wrong=0,locked=false;
+
+function sound(type){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+const ctx=new AC();
+const notes=type==="good"?[523,659,784,1046]:[330,260];
+notes.forEach((freq,i)=>{
+const osc=ctx.createOscillator(),gain=ctx.createGain();
+osc.frequency.value=freq;
+osc.type="sine";
+gain.gain.setValueAtTime(.12,ctx.currentTime+i*.13);
+gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.13+.22);
+osc.connect(gain);gain.connect(ctx.destination);
+osc.start(ctx.currentTime+i*.13);
+osc.stop(ctx.currentTime+i*.13+.23);
+});
+setTimeout(()=>ctx.close(),1200);
+}catch(e){}
+}
+
+function stars(){
+const emojis=["⭐","🌟","✨","🎉"];
+for(let i=0;i<20;i++){
+const s=document.createElement("div");
+s.className="star";
+s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+s.style.left=Math.random()*100+"vw";
+s.style.animationDelay=Math.random()*.8+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),3500);
+}
+}
+
+function medal(score){
+if(score>=180)return["🥇","مدال طلایی","نابغه دنیای انرژی"];
+if(score>=140)return["🥈","مدال نقره‌ای","دانشمند پرتلاش"];
+if(score>=100)return["🥉","مدال برنزی","کاشف انرژی"];
+return["🌱","جوانه دانش","دانشمند آینده"];
+}
+
+function begin(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+locked=false;
+let q=questions[index];
+document.getElementById("number").innerText="سؤال "+(index+1)+" از ۴۰";
+document.getElementById("score").innerText="⭐ امتیاز: "+score;
+document.getElementById("fill").style.width=(index/40*100)+"%";
+document.getElementById("chapter").innerText=
+q.c===3?"📘 فصل سوم: انواع انرژی‌ها و سوخت‌ها":"📗 فصل چهارم: انرژی الکتریکی";
+document.getElementById("question").innerText=q.q;
+document.getElementById("feedback").className="feedback";
+document.getElementById("feedback").innerHTML="";
+document.getElementById("next").style.display="none";
+
+let box=document.getElementById("options");
+box.innerHTML="";
+q.o.forEach((op,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.innerText=String.fromCharCode(65+i)+" ـ "+op;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
+}
+
+function answer(choice){
+if(locked)return;
+locked=true;
+let q=questions[index];
+let buttons=document.querySelectorAll(".option");
+buttons.forEach(b=>b.disabled=true);
+buttons[q.a].classList.add("correct");
+let f=document.getElementById("feedback");
+
+if(choice===q.a){
+score+=5;
+correct++;
+sound("good");
+stars();
+f.className="feedback good";
+f.innerHTML="🎉 آفرین! پاسخ درست است.<br>⭐ ۵ امتیاز گرفتی!<br>"+q.e;
+}else{
+wrong++;
+sound("bad");
+buttons[choice].classList.add("wrong");
+f.className="feedback bad";
+f.innerHTML="❌ پاسخ نادرست است.<br>✅ پاسخ صحیح: <b>"+q.o[q.a]+"</b><br>"+q.e+"<br>این پاسخ دیگر قابل تغییر نیست.";
+}
+
+document.getElementById("score").innerText="⭐ امتیاز: "+score;
+document.getElementById("next").style.display="inline-block";
+document.getElementById("next").innerText=
+index===39?"مشاهده نتیجه نهایی 🏆":"سؤال بعدی ➜";
+}
+
+function goNext(){
+if(!locked)return;
+index++;
+if(index<40)showQuestion();
+else finish();
+}
+
+function finish(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("finish").classList.remove("hidden");
+document.getElementById("fill").style.width="100%";
+const award=medal(score);
+
+document.getElementById("result").innerHTML=
+`<div class="medal">${award[0]}</div>
+<h2>${award[1]}</h2>
+<div class="level">${award[2]}</div>
+⭐ امتیاز: ${score} از ۲۰۰<br>
+✅ پاسخ درست: ${correct} از ۴۰<br>
+❌ پاسخ نادرست: ${wrong} از ۴۰`;
+
+document.getElementById("message").innerText=
+score>=180?"🏆 فوق‌العاده! تو قهرمان دنیای انرژی هستی!":
+score>=140?"🌟 آفرین! دانشمند پرتلاشی هستی!":
+score>=100?"👏 خوب بود! به تلاشت ادامه بده!":
+"❤️ تلاش تو ارزشمند است. درس‌ها را دوباره مرور کن.";
+
+stars();
+sound("good");
+}
+
+history.pushState(null,"",location.href);
+window.addEventListener("popstate",()=>{
+history.pushState(null,"",location.href);
+});
+</script>
+</body>
+</html>
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
