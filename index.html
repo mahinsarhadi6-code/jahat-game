@@ -1,25 +1,453 @@
 
-<header>
-  <div style="
-    background:#fff8ed;
-    color:#701d38;
-    padding:18px 10px;
-    border-radius:18px;
-    margin-bottom:20px;
-  ">
-    <h2 style="margin:5px">
-      مدرسه علی دهقانیان ۲
-    </h2>
-    <h3 style="margin:5px">
-  مهین سرحدی. 
-    </h3>
-    <p style="margin:5px">
-      آموزگار پایه چهارم
-    </p>
-  </div>
 
-  <div style="font-size:55px">🍉🍎⭐</div>
-  <h1>رازهای شب یلدا</h1>
-  <p>بیا رازهای بلندترین شب سال را کشف کنیم!</p>
-  <p>⭐ یاد بگیر | 🎮 بازی کن | 🏆 قهرمان شو</p>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رازهای شب یلدا | مهین سرحدی</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(160deg,#510b29,#a51d43,#ed5260);
+ color:#fff;
+ text-align:center;
+}
+header{
+ padding:25px 12px;
+ background:linear-gradient(135deg,#fff1d9,#ffd8b0);
+ color:#72152d;
+ border-radius:0 0 35px 35px;
+ box-shadow:0 5px 18px #38051e66;
+}
+.school{font-size:23px;font-weight:bold}
+.teacher{font-size:19px;margin:12px}
+.grade{font-size:16px}
+h1{font-size:34px;margin:15px 0;color:#a01436}
+header .fruit{font-size:48px}
+header p{font-size:17px}
+main{max-width:900px;margin:auto;padding:15px}
+.panel{
+ background:#fff8ee;
+ color:#5c1830;
+ border-radius:22px;
+ padding:22px;
+ margin:18px 0;
+ box-shadow:0 5px 15px #35051d55;
+}
+h2{color:#a51639}
+h3{color:#9e193b}
+button{
+ border:0;
+ border-radius:14px;
+ padding:13px 20px;
+ margin:7px;
+ background:#bd1741;
+ color:white;
+ font-size:16px;
+ font-family:inherit;
+ cursor:pointer;
+ transition:.2s;
+}
+button:hover{background:#e53c60;transform:scale(1.04)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#17844c}
+.secondary{background:#75418d}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+.symbol{
+ background:#fff0d9;
+ border:2px solid #f1c48b;
+ border-radius:18px;
+ padding:15px 8px;
+ cursor:pointer;
+ color:#6b1931;
+}
+.symbol .emoji{font-size:42px}
+.symbol p{font-size:14px;line-height:1.9}
+.symbol.selected{border:3px solid #bd1741;background:#ffe0e8}
+.symbol.done{background:#d9f4dc;border-color:#329b53}
+.story{font-size:17px;line-height:2.2;text-align:justify}
+.question{
+ background:#fff0d9;
+ padding:17px;
+ border-radius:16px;
+ margin:12px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ background:#fff;
+ color:#64162f;
+ border:2px solid #f1c3ce;
+}
+.option.correct{background:#c9f3d2;border-color:#23964c}
+.option.wrong{background:#ffd4d4;border-color:#df3838}
+.feedback{font-weight:bold;min-height:28px;margin:10px}
+.progress{
+ background:#ead5dc;
+ border-radius:20px;
+ height:15px;
+ overflow:hidden;
+ margin:15px 0;
+}
+#bar{height:100%;width:0;background:#e52d58;transition:.3s}
+.score{font-size:20px;font-weight:bold;color:#a3183a}
+.hidden{display:none}
+footer{padding:25px;font-size:13px}
+#stars{
+ position:fixed;inset:0;pointer-events:none;
+ overflow:hidden;z-index:99;
+}
+.star{
+ position:absolute;top:-30px;
+ animation:fall 2.5s linear forwards;
+ color:#ff163d;
+ font-size:25px;
+ text-shadow:0 0 8px #fff;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(600deg);opacity:0}
+}
+#certificate{
+ border:4px double #c58b32;
+ background:#fff5d8;
+ color:#701a34;
+ padding:25px;
+ border-radius:20px;
+}
+@media(max-width:500px){
+ h1{font-size:27px}
+ .school{font-size:19px}
+ .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<header>
+ <div class="school">مدرسه علی دهقانیان ۲</div>
+ <div class="teacher">مهین سرحدی</div>
+ <div class="grade">آموزگار پایه چهارم</div>
+ <div class="fruit">🍉 ❤️ 🍎</div>
+ <h1>🌙 رازهای شب یلدا 🌙</h1>
+ <p>بیا با هم بلندترین شب سال را کشف کنیم!</p>
+ <p>⭐ یاد بگیر | 🎮 بازی کن | 🏆 قهرمان شو</p>
 </header>
+
+<main>
+
+<section class="panel">
+ <h2>🌺 سلام قهرمان کوچک!</h2>
+ <p class="story">
+ به سرزمین قصه‌های یلدایی خوش آمدی!
+ امشب قرار است با یک سفر جادویی، با شب یلدا،
+ خوراکی‌های خوشمزه، رسم‌های قدیمی و رازهای
+ این جشن زیبا آشنا شویم.
+ آماده‌ای؟ 
+ </p>
+ <button onclick="go('story')">شروع سفر یلدایی 🚀</button>
+</section>
+
+<section id="story" class="panel hidden">
+ <h2>📖 قصه شب یلدا</h2>
+ <div class="story">
+ یکی بود، یکی نبود. در روزگاران قدیم، مردم ایران
+ آخرین شب پاییز را جشن می‌گرفتند.
+
+ این شب، بلندترین شب سال است و پس از آن،
+ روزها کم‌کم بلندتر می‌شوند.
+
+ خانواده‌ها دور هم جمع می‌شدند، قصه می‌گفتند،
+ شعر می‌خواندند و خوراکی‌های خوشمزه می‌خوردند.
+
+ پدربزرگ‌ها و مادربزرگ‌ها برای بچه‌ها از خاطرات
+ گذشته تعریف می‌کردند.
+
+ در بعضی خانواده‌ها دیوان حافظ را باز می‌کردند
+ و فال حافظ می‌گرفتند.
+
+ یلدا به ما یاد می‌دهد که با مهربانی،
+ شادی و کنار هم بودن، لحظه‌های زیبایی بسازیم.
+ </div>
+ <div style="font-size:48px">👨‍👩‍👧‍👦 🍉 📚 🕯️</div>
+ <button onclick="go('symbols')">بریم نمادهای یلدا را بشناسیم 🌺</button>
+</section>
+
+<section id="symbols" class="panel hidden">
+ <h2>🔍 آشنایی با نمادهای شب یلدا</h2>
+ <p>روی هر تصویر بزن تا راز آن را کشف کنی!</p>
+ <div class="cards">
+  <div class="symbol" onclick="explain('انار','❤️ انار با دانه‌های فراوان و سرخ خود یادآور شادی، فراوانی و برکت است.')">
+   <div class="emoji">🍎</div><b>انار</b>
+   <p>نماد شادی و فراوانی</p>
+  </div>
+  <div class="symbol" onclick="explain('هندوانه','🍉 هندوانه یکی از خوراکی‌های محبوب یلداست و در باورهای عامیانه نشانه‌ای از سلامتی و گرمای تابستان در دل زمستان دانسته می‌شود.')">
+   <div class="emoji">🍉</div><b>هندوانه</b>
+   <p>خوراکی محبوب یلدا</p>
+  </div>
+  <div class="symbol" onclick="explain('آجیل و خشکبار','🥜 آجیل و خشکبار برای پذیرایی از مهمانان استفاده می‌شود و نشانه‌ای از مهمان‌نوازی و دورهمی است.')">
+   <div class="emoji">🥜</div><b>آجیل</b>
+   <p>پذیرایی و مهمان‌نوازی</p>
+  </div>
+  <div class="symbol" onclick="explain('دیوان حافظ','📚 در بسیاری از خانواده‌ها در شب یلدا فال حافظ می‌گیرند و شعرهای زیبای او را می‌خوانند.')">
+   <div class="emoji">📚</div><b>حافظ</b>
+   <p>شعرخوانی و فال حافظ</p>
+  </div>
+  <div class="symbol" onclick="explain('شمع','🕯️ شمع یادآور روشنایی و امید است و در بعضی چیدمان‌های یلدایی استفاده می‌شود.')">
+   <div class="emoji">🕯️</div><b>شمع</b>
+   <p>نماد روشنایی و امید</p>
+  </div>
+  <div class="symbol" onclick="explain('آینه','🪞 آینه در بعضی چیدمان‌های سنتی و تزئینی دیده می‌شود و جلوه‌ای زیبا به سفره می‌دهد؛ اما نماد ثابت و همگانی شب یلدا نیست.')">
+   <div class="emoji">🪞</div><b>آینه</b>
+   <p>از وسایل تزئینی بعضی چیدمان‌ها</p>
+  </div>
+  <div class="symbol" onclick="explain('کتاب قصه','📖 قصه‌گویی یکی از رسم‌های دوست‌داشتنی دورهمی‌های یلداست.')">
+   <div class="emoji">📖</div><b>قصه</b>
+   <p>خاطره و داستان‌گویی</p>
+  </div>
+  <div class="symbol" onclick="explain('خانواده','👨‍👩‍👧‍👦 مهم‌ترین زیبایی یلدا دور هم بودن، محبت و احترام به بزرگ‌ترهاست.')">
+   <div class="emoji">👨‍👩‍👧‍👦</div><b>خانواده</b>
+   <p>محبت و دورهمی</p>
+  </div>
+ </div>
+ <div id="explainBox" class="question hidden">
+  <h3 id="explainTitle"></h3>
+  <p id="explainText"></p>
+  <button onclick="document.getElementById('explainBox').classList.add('hidden')">متوجه شدم 🌷</button>
+ </div>
+ <button onclick="go('matching')">بازی بعدی: جور کردن رازها 🎯</button>
+</section>
+
+<section id="matching" class="panel hidden">
+ <h2>🎯 بازی جورکردن نمادها</h2>
+ <p>هر تصویر را انتخاب کن، سپس معنی درست آن را انتخاب کن.</p>
+ <div class="cards" id="matchCards"></div>
+ <div id="matchMeanings"></div>
+ <p class="feedback" id="matchFeedback"></p>
+ <p class="score">امتیاز: <span id="matchScore">۰</span></p>
+ <button onclick="resetMatch()">شروع دوباره 🔄</button>
+ <button onclick="go('quiz')">بریم آزمون یلدایی 📝</button>
+</section>
+
+<section id="quiz" class="panel hidden">
+ <h2>🧠 آزمون دانایی یلدایی</h2>
+ <p>به سؤال‌ها پاسخ بده و ستاره بگیر!</p>
+ <div class="progress"><div id="bar"></div></div>
+ <p id="questionNumber"></p>
+ <div id="questionArea"></div>
+ <p class="feedback" id="quizFeedback"></p>
+ <p class="score">امتیاز: <span id="quizScore">۰</span></p>
+ <button id="nextQuestion" class="hidden" onclick="nextQuiz()">سؤال بعدی ➡️</button>
+</section>
+
+<section id="final" class="panel hidden">
+ <h2>🎉 آفرین قهرمان یلدایی!</h2>
+ <div style="font-size:55px">🏆 ⭐ 🍉 ⭐ 🏆</div>
+ <div id="certificate">
+  <h2>🌹 گواهی قهرمان شب یلدا 🌹</h2>
+  <p>آفرین بر تو دانش‌آموز پرتلاش!</p>
+  <p>تو با رازهای شب یلدا آشنا شدی و بازی‌های آموزشی را پشت سر گذاشتی.</p>
+  <h3>امتیاز آزمون تو:</h3>
+  <div class="score" id="finalScore"></div>
+  <p>با آرزوی روزهایی شاد و روشن</p>
+  <p>آموزگار: مهین سرحدی</p>
+  <p>مدرسه علی دهقانیان ۲</p>
+ </div>
+ <button onclick="celebrate()">⭐ ستاره‌باران شادی ⭐</button>
+ <button onclick="window.print()" class="secondary">چاپ گواهی 🖨️</button>
+ <button onclick="location.reload()">شروع دوباره بازی 🔄</button>
+</section>
+
+</main>
+
+<footer>
+ 🌺 طراحی آموزشی شب یلدا | مهین سرحدی | آموزگار پایه چهارم
+ <br>مدرسه علی دهقانیان ۲
+</footer>
+
+<script>
+const sections=['story','symbols','matching','quiz','final'];
+
+function go(id){
+ sections.forEach(s=>document.getElementById(s).classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='matching' && !matchStarted) resetMatch();
+ if(id==='quiz' && !quizStarted) startQuiz();
+}
+
+function explain(title,text){
+ document.getElementById('explainTitle').textContent=title;
+ document.getElementById('explainText').textContent=text;
+ document.getElementById('explainBox').classList.remove('hidden');
+}
+
+function celebrate(){
+ const container=document.getElementById('stars');
+ for(let i=0;i<75;i++){
+  const star=document.createElement('span');
+  star.className='star';
+  star.textContent=['★','⭐','❤️','✦'][Math.floor(Math.random()*4)];
+  star.style.left=Math.random()*100+'%';
+  star.style.animationDelay=Math.random()*1.5+'s';
+  star.style.fontSize=(18+Math.random()*22)+'px';
+  container.appendChild(star);
+  setTimeout(()=>star.remove(),4500);
+ }
+}
+
+const items=[
+ {emoji:'🍎',name:'انار',meaning:'شادی و فراوانی'},
+ {emoji:'🍉',name:'هندوانه',meaning:'خوراکی محبوب یلدا'},
+ {emoji:'🥜',name:'آجیل',meaning:'مهمان‌نوازی'},
+ {emoji:'📚',name:'حافظ',meaning:'شعرخوانی و فال حافظ'},
+ {emoji:'🕯️',name:'شمع',meaning:'روشنایی و امید'}
+];
+
+let selectedItem=null,matched=[],matchScore=0,matchStarted=false;
+
+function resetMatch(){
+ matchStarted=true;
+ selectedItem=null;
+ matched=[];
+ matchScore=0;
+ document.getElementById('matchScore').textContent='۰';
+ document.getElementById('matchFeedback').textContent='';
+ const cards=document.getElementById('matchCards');
+ cards.innerHTML='';
+ const meanings=document.getElementById('matchMeanings');
+ meanings.innerHTML='';
+ items.forEach((item,i)=>{
+  const div=document.createElement('button');
+  div.className='symbol';
+  div.innerHTML='<div class="emoji">'+item.emoji+'</div><b>'+item.name+'</b>';
+  div.onclick=()=>chooseItem(i,div);
+  cards.appendChild(div);
+ });
+ const shuffled=[...items].map((x,i)=>({meaning:x.meaning,index:i}))
+ .sort(()=>Math.random()-.5);
+ shuffled.forEach(obj=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=obj.meaning;
+  b.onclick=()=>chooseMeaning(obj.index,b);
+  meanings.appendChild(b);
+ });
+}
+
+function chooseItem(i,el){
+ if(matched.includes(i))return;
+ selectedItem=i;
+ document.querySelectorAll('#matchCards .symbol').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ document.getElementById('matchFeedback').textContent='حالا معنی درست را انتخاب کن.';
+}
+
+function chooseMeaning(i,el){
+ if(selectedItem===null){
+  document.getElementById('matchFeedback').textContent='اول یک تصویر انتخاب کن!';
+  return;
+ }
+ if(matched.includes(i))return;
+ if(i===selectedItem){
+  matched.push(i);
+  matchScore+=20;
+  document.getElementById('matchScore').textContent=matchScore;
+  document.querySelectorAll('#matchCards .symbol')[i].classList.add('done');
+  el.classList.add('correct');
+  el.disabled=true;
+  document.getElementById('matchFeedback').textContent='آفرین! پاسخ درست بود! 🌟';
+  celebrate();
+  selectedItem=null;
+  if(matched.length===items.length){
+   document.getElementById('matchFeedback').textContent='تبریک! همه نمادها را درست پیدا کردی! 🏆';
+  }
+ }else{
+  el.classList.add('wrong');
+  document.getElementById('matchFeedback').textContent='یک بار دیگر فکر کن عزیزم! ❤️';
+  setTimeout(()=>el.classList.remove('wrong'),700);
+ }
+}
+
+const questions=[
+ {q:'شب یلدا در کدام فصل برگزار می‌شود؟',a:['بهار','پاییز','تابستان','زمستان'],correct:1,why:'یلدا آخرین شب پاییز و آغاز زمستان است.'},
+ {q:'شب یلدا چه ویژگی‌ای دارد؟',a:['بلندترین شب سال است','کوتاه‌ترین روز سال است','اولین روز بهار است','آخرین روز تابستان است'],correct:0,why:'یلدا بلندترین شب سال در نیمکره شمالی است.'},
+ {q:'کدام میوه از خوراکی‌های معروف یلداست؟',a:['موز','انار','آناناس','لیمو'],correct:1,why:'انار یکی از خوراکی‌های محبوب شب یلداست.'},
+ {q:'در شب یلدا بعضی خانواده‌ها چه کتابی را می‌خوانند؟',a:['کتاب ریاضی','دیوان حافظ','کتاب علوم','کتاب ورزش'],correct:1,why:'بسیاری از خانواده‌ها در شب یلدا فال حافظ می‌گیرند.'},
+ {q:'مهم‌ترین زیبایی شب یلدا چیست؟',a:['خرید زیاد','تنها ماندن','دورهمی و محبت','بازی با تلفن همراه'],correct:2,why:'یلدا فرصتی برای محبت، گفتگو و کنار هم بودن است.'},
+ {q:'بعد از شب یلدا روزها چه تغییری می‌کنند؟',a:['کم‌کم بلندتر می‌شوند','همیشه کوتاه‌تر می‌شوند','تغییری نمی‌کنند','شب‌ها حذف می‌شوند'],correct:0,why:'پس از انقلاب زمستانی، طول روزها به تدریج بیشتر می‌شود.'}
+];
+
+let quizIndex=0,quizScore=0,quizStarted=false,answered=false;
+
+function startQuiz(){
+ quizStarted=true;
+ quizIndex=0;
+ quizScore=0;
+ document.getElementById('quizScore').textContent='۰';
+ showQuiz();
+}
+
+function showQuiz(){
+ answered=false;
+ const q=questions[quizIndex];
+ document.getElementById('questionNumber').textContent='سؤال '+(quizIndex+1)+' از '+questions.length;
+ document.getElementById('bar').style.width=(quizIndex/questions.length*100)+'%';
+ document.getElementById('quizFeedback').textContent='';
+ document.getElementById('nextQuestion').classList.add('hidden');
+ const area=document.getElementById('questionArea');
+ area.innerHTML='<div class="question"><h3>'+q.q+'</h3></div>';
+ q.a.forEach((option,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=option;
+  b.onclick=()=>answerQuiz(i,b);
+  area.appendChild(b);
+ });
+}
+
+function answerQuiz(i,button){
+ if(answered)return;
+ answered=true;
+ const q=questions[quizIndex];
+ const buttons=document.querySelectorAll('#questionArea .option');
+ buttons.forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.correct)b.classList.add('correct');
+ });
+ if(i===q.correct){
+  quizScore+=10;
+  document.getElementById('quizScore').textContent=quizScore;
+  document.getElementById('quizFeedback').textContent='آفرین! پاسخ درست است. 🌟 '+q.why;
+  celebrate();
+ }else{
+  button.classList.add('wrong');
+  document.getElementById('quizFeedback').textContent='اشکالی ندارد! پاسخ درست: '+q.a[q.correct]+' . '+q.why;
+ }
+ const next=document.getElementById('nextQuestion');
+ next.classList.remove('hidden');
+ next.textContent=quizIndex===questions.length-1?'دیدن نتیجه نهایی 🏆':'سؤال بعدی ➡️';
+}
+
+function nextQuiz(){
+ quizIndex++;
+ if(quizIndex<questions.length){
+  showQuiz();
+ }else{
+  document.getElementById('bar').style.width='100%';
+  document.getElementById('finalScore').textContent=quizScore+' از ۶۰';
+  go('final');
+  celebrate();
+ }
+}
+</script>
+</body>
+</html>
