@@ -1,452 +1,100 @@
 
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رازهای شب یلدا | مهین سرحدی</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آمادگی برای ارزشیابی آذرماه</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:linear-gradient(160deg,#510b29,#a51d43,#ed5260);
- color:#fff;
- text-align:center;
-}
-header{
- padding:25px 12px;
- background:linear-gradient(135deg,#fff1d9,#ffd8b0);
- color:#72152d;
- border-radius:0 0 35px 35px;
- box-shadow:0 5px 18px #38051e66;
-}
-.school{font-size:23px;font-weight:bold}
-.teacher{font-size:19px;margin:12px}
-.grade{font-size:16px}
-h1{font-size:34px;margin:15px 0;color:#a01436}
-header .fruit{font-size:48px}
-header p{font-size:17px}
-main{max-width:900px;margin:auto;padding:15px}
-.panel{
- background:#fff8ee;
- color:#5c1830;
- border-radius:22px;
- padding:22px;
- margin:18px 0;
- box-shadow:0 5px 15px #35051d55;
-}
-h2{color:#a51639}
-h3{color:#9e193b}
-button{
- border:0;
- border-radius:14px;
- padding:13px 20px;
- margin:7px;
- background:#bd1741;
- color:white;
- font-size:16px;
- font-family:inherit;
- cursor:pointer;
- transition:.2s;
-}
-button:hover{background:#e53c60;transform:scale(1.04)}
-button:disabled{opacity:.5;cursor:default}
-.primary{background:#17844c}
-.secondary{background:#75418d}
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:12px;
-}
-.symbol{
- background:#fff0d9;
- border:2px solid #f1c48b;
- border-radius:18px;
- padding:15px 8px;
- cursor:pointer;
- color:#6b1931;
-}
-.symbol .emoji{font-size:42px}
-.symbol p{font-size:14px;line-height:1.9}
-.symbol.selected{border:3px solid #bd1741;background:#ffe0e8}
-.symbol.done{background:#d9f4dc;border-color:#329b53}
-.story{font-size:17px;line-height:2.2;text-align:justify}
-.question{
- background:#fff0d9;
- padding:17px;
- border-radius:16px;
- margin:12px 0;
-}
-.option{
- display:block;
- width:100%;
- background:#fff;
- color:#64162f;
- border:2px solid #f1c3ce;
-}
-.option.correct{background:#c9f3d2;border-color:#23964c}
-.option.wrong{background:#ffd4d4;border-color:#df3838}
-.feedback{font-weight:bold;min-height:28px;margin:10px}
-.progress{
- background:#ead5dc;
- border-radius:20px;
- height:15px;
- overflow:hidden;
- margin:15px 0;
-}
-#bar{height:100%;width:0;background:#e52d58;transition:.3s}
-.score{font-size:20px;font-weight:bold;color:#a3183a}
-.hidden{display:none}
-footer{padding:25px;font-size:13px}
-#stars{
- position:fixed;inset:0;pointer-events:none;
- overflow:hidden;z-index:99;
-}
-.star{
- position:absolute;top:-30px;
- animation:fall 2.5s linear forwards;
- color:#ff163d;
- font-size:25px;
- text-shadow:0 0 8px #fff;
-}
-@keyframes fall{
- to{transform:translateY(110vh) rotate(600deg);opacity:0}
-}
-#certificate{
- border:4px double #c58b32;
- background:#fff5d8;
- color:#701a34;
- padding:25px;
- border-radius:20px;
-}
-@media(max-width:500px){
- h1{font-size:27px}
- .school{font-size:19px}
- .panel{padding:15px}
-}
-</style>
-</head>
-<body>
-
-<div id="stars"></div>
-
-<header>
- <div class="school">مدرسه علی دهقانیان ۲</div>
- <div class="teacher">مهین سرحدی</div>
- <div class="grade">آموزگار پایه چهارم</div>
- <div class="fruit">🍉 ❤️ 🍎</div>
- <h1>🌙 رازهای شب یلدا 🌙</h1>
- <p>بیا با هم بلندترین شب سال را کشف کنیم!</p>
- <p>⭐ یاد بگیر | 🎮 بازی کن | 🏆 قهرمان شو</p>
-</header>
-
-<main>
-
-<section class="panel">
- <h2>🌺 سلام قهرمان کوچک!</h2>
- <p class="story">
- به سرزمین قصه‌های یلدایی خوش آمدی!
- امشب قرار است با یک سفر جادویی، با شب یلدا،
- خوراکی‌های خوشمزه، رسم‌های قدیمی و رازهای
- این جشن زیبا آشنا شویم.
- آماده‌ای؟ 
- </p>
- <button onclick="go('story')">شروع سفر یلدایی 🚀</button>
-</section>
-
-<section id="story" class="panel hidden">
- <h2>📖 قصه شب یلدا</h2>
- <div class="story">
- یکی بود، یکی نبود. در روزگاران قدیم، مردم ایران
- آخرین شب پاییز را جشن می‌گرفتند.
-
- این شب، بلندترین شب سال است و پس از آن،
- روزها کم‌کم بلندتر می‌شوند.
-
- خانواده‌ها دور هم جمع می‌شدند، قصه می‌گفتند،
- شعر می‌خواندند و خوراکی‌های خوشمزه می‌خوردند.
-
- پدربزرگ‌ها و مادربزرگ‌ها برای بچه‌ها از خاطرات
- گذشته تعریف می‌کردند.
-
- در بعضی خانواده‌ها دیوان حافظ را باز می‌کردند
- و فال حافظ می‌گرفتند.
-
- یلدا به ما یاد می‌دهد که با مهربانی،
- شادی و کنار هم بودن، لحظه‌های زیبایی بسازیم.
- </div>
- <div style="font-size:48px">👨‍👩‍👧‍👦 🍉 📚 🕯️</div>
- <button onclick="go('symbols')">بریم نمادهای یلدا را بشناسیم 🌺</button>
-</section>
-
-<section id="symbols" class="panel hidden">
- <h2>🔍 آشنایی با نمادهای شب یلدا</h2>
- <p>روی هر تصویر بزن تا راز آن را کشف کنی!</p>
- <div class="cards">
-  <div class="symbol" onclick="explain('انار','❤️ انار با دانه‌های فراوان و سرخ خود یادآور شادی، فراوانی و برکت است.')">
-   <div class="emoji">🍎</div><b>انار</b>
-   <p>نماد شادی و فراوانی</p>
-  </div>
-  <div class="symbol" onclick="explain('هندوانه','🍉 هندوانه یکی از خوراکی‌های محبوب یلداست و در باورهای عامیانه نشانه‌ای از سلامتی و گرمای تابستان در دل زمستان دانسته می‌شود.')">
-   <div class="emoji">🍉</div><b>هندوانه</b>
-   <p>خوراکی محبوب یلدا</p>
-  </div>
-  <div class="symbol" onclick="explain('آجیل و خشکبار','🥜 آجیل و خشکبار برای پذیرایی از مهمانان استفاده می‌شود و نشانه‌ای از مهمان‌نوازی و دورهمی است.')">
-   <div class="emoji">🥜</div><b>آجیل</b>
-   <p>پذیرایی و مهمان‌نوازی</p>
-  </div>
-  <div class="symbol" onclick="explain('دیوان حافظ','📚 در بسیاری از خانواده‌ها در شب یلدا فال حافظ می‌گیرند و شعرهای زیبای او را می‌خوانند.')">
-   <div class="emoji">📚</div><b>حافظ</b>
-   <p>شعرخوانی و فال حافظ</p>
-  </div>
-  <div class="symbol" onclick="explain('شمع','🕯️ شمع یادآور روشنایی و امید است و در بعضی چیدمان‌های یلدایی استفاده می‌شود.')">
-   <div class="emoji">🕯️</div><b>شمع</b>
-   <p>نماد روشنایی و امید</p>
-  </div>
-  <div class="symbol" onclick="explain('آینه','🪞 آینه در بعضی چیدمان‌های سنتی و تزئینی دیده می‌شود و جلوه‌ای زیبا به سفره می‌دهد؛ اما نماد ثابت و همگانی شب یلدا نیست.')">
-   <div class="emoji">🪞</div><b>آینه</b>
-   <p>از وسایل تزئینی بعضی چیدمان‌ها</p>
-  </div>
-  <div class="symbol" onclick="explain('کتاب قصه','📖 قصه‌گویی یکی از رسم‌های دوست‌داشتنی دورهمی‌های یلداست.')">
-   <div class="emoji">📖</div><b>قصه</b>
-   <p>خاطره و داستان‌گویی</p>
-  </div>
-  <div class="symbol" onclick="explain('خانواده','👨‍👩‍👧‍👦 مهم‌ترین زیبایی یلدا دور هم بودن، محبت و احترام به بزرگ‌ترهاست.')">
-   <div class="emoji">👨‍👩‍👧‍👦</div><b>خانواده</b>
-   <p>محبت و دورهمی</p>
-  </div>
- </div>
- <div id="explainBox" class="question hidden">
-  <h3 id="explainTitle"></h3>
-  <p id="explainText"></p>
-  <button onclick="document.getElementById('explainBox').classList.add('hidden')">متوجه شدم 🌷</button>
- </div>
- <button onclick="go('matching')">بازی بعدی: جور کردن رازها 🎯</button>
-</section>
-
-<section id="matching" class="panel hidden">
- <h2>🎯 بازی جورکردن نمادها</h2>
- <p>هر تصویر را انتخاب کن، سپس معنی درست آن را انتخاب کن.</p>
- <div class="cards" id="matchCards"></div>
- <div id="matchMeanings"></div>
- <p class="feedback" id="matchFeedback"></p>
- <p class="score">امتیاز: <span id="matchScore">۰</span></p>
- <button onclick="resetMatch()">شروع دوباره 🔄</button>
- <button onclick="go('quiz')">بریم آزمون یلدایی 📝</button>
-</section>
-
-<section id="quiz" class="panel hidden">
- <h2>🧠 آزمون دانایی یلدایی</h2>
- <p>به سؤال‌ها پاسخ بده و ستاره بگیر!</p>
- <div class="progress"><div id="bar"></div></div>
- <p id="questionNumber"></p>
- <div id="questionArea"></div>
- <p class="feedback" id="quizFeedback"></p>
- <p class="score">امتیاز: <span id="quizScore">۰</span></p>
- <button id="nextQuestion" class="hidden" onclick="nextQuiz()">سؤال بعدی ➡️</button>
-</section>
-
-<section id="final" class="panel hidden">
- <h2>🎉 آفرین قهرمان یلدایی!</h2>
- <div style="font-size:55px">🏆 ⭐ 🍉 ⭐ 🏆</div>
- <div id="certificate">
-  <h2>🌹 گواهی قهرمان شب یلدا 🌹</h2>
-  <p>آفرین بر تو دانش‌آموز پرتلاش!</p>
-  <p>تو با رازهای شب یلدا آشنا شدی و بازی‌های آموزشی را پشت سر گذاشتی.</p>
-  <h3>امتیاز آزمون تو:</h3>
-  <div class="score" id="finalScore"></div>
-  <p>با آرزوی روزهایی شاد و روشن</p>
-  <p>آموزگار: مهین سرحدی</p>
-  <p>مدرسه علی دهقانیان ۲</p>
- </div>
- <button onclick="celebrate()">⭐ ستاره‌باران شادی ⭐</button>
- <button onclick="window.print()" class="secondary">چاپ گواهی 🖨️</button>
- <button onclick="location.reload()">شروع دوباره بازی 🔄</button>
-</section>
-
+*{box-sizing:border-box}body{margin:0;padding:14px;background:linear-gradient(135deg,#f3eaff,#eaf7ff);font-family:Tahoma,Arial,sans-serif;color:#302743;line-height:1.9}
+main{max-width:780px;margin:18px auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 30px #49316c18}
+header{text-align:center;border-bottom:1px solid #eee;padding-bottom:15px}h1{color:#7045b4;font-size:clamp(22px,4vw,30px)}h2{font-size:20px;margin:6px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.pill{background:#f0e8ff;color:#62409d;border-radius:30px;padding:4px 12px;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#756c80;font-size:14px}.track{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0 18px}.bar{height:100%;width:0;background:#35a878;transition:.2s}
+#lesson{color:#7650ae;font-weight:bold;font-size:14px}.question{font-size:19px;font-weight:bold;margin:10px 0 18px}
+.option{display:block;width:100%;text-align:right;background:#faf9fd;border:2px solid #e8e2f1;border-radius:13px;padding:13px 15px;margin:9px 0;font:16px Tahoma;cursor:pointer;color:inherit}
+.option:hover:not(:disabled){border-color:#7952bd;background:#f6f0ff}.option:disabled{opacity:1;cursor:default}
+.correct{border-color:#16834b!important;background:#e8f7ee!important;color:#075b31}.wrong{border-color:#c62828!important;background:#fff0f0!important;color:#9e1717}
+#feedback{display:none;margin-top:15px;border-radius:13px;padding:13px 15px;line-height:2}.good{display:block!important;background:#e8f7ee;color:#075b31}.bad{display:block!important;background:#fff0f0;color:#9e1717}
+button{border:0;background:#7045b4;color:white;border-radius:13px;padding:13px 20px;font:17px Tahoma;cursor:pointer;width:100%;margin-top:16px}button:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:12px;color:#777;text-align:center}.result{display:none;text-align:center}.score{font-size:42px;color:#7045b4;font-weight:bold}.summary{background:#f7f1ff;padding:14px;border-radius:14px;margin:14px 0}
+</style></head>
+<body><main>
+<header><h1>🌸 آمادگی برای ارزشیابی آذرماه 🌸</h1><h2>آزمون تعاملی هدیه‌های آسمان</h2>
+<div>پایه چهارم ابتدایی</div><div class="pills"><span class="pill">آموزگار: مهین سرحدی</span><span class="pill">دبستان دخترانه علی دهقانیان دو</span><span class="pill">درس‌های ۱ تا ۸</span></div>
+<p>دختر پرتلاشم، با دقت پاسخ بده. هر سؤال فقط یک بار پاسخ داده می‌شود. ❤️</p></header>
+<section id="quiz"><div class="row"><span id="counter"></span><span id="points"></span></div><div class="track"><div id="bar" class="bar"></div></div>
+<div id="lesson"></div><div id="question" class="question"></div><div id="options"></div><div id="feedback" aria-live="polite"></div><button id="next" disabled>سؤال بعدی ←</button><p class="small">پس از ثبت پاسخ، امکان برگشت یا تغییر آن وجود ندارد.</p></section>
+<section id="result" class="result"><div style="font-size:55px">🏆</div><h2>آفرین به تلاش تو!</h2><div id="finalScore" class="score"></div><div id="summary" class="summary"></div><h3 id="message"></h3><button onclick="location.reload()">شروع دوباره آزمون</button></section>
 </main>
-
-<footer>
- 🌺 طراحی آموزشی شب یلدا | مهین سرحدی | آموزگار پایه چهارم
- <br>مدرسه علی دهقانیان ۲
-</footer>
-
 <script>
-const sections=['story','symbols','matching','quiz','final'];
-
-function go(id){
- sections.forEach(s=>document.getElementById(s).classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- window.scrollTo({top:0,behavior:'smooth'});
- if(id==='matching' && !matchStarted) resetMatch();
- if(id==='quiz' && !quizStarted) startQuiz();
-}
-
-function explain(title,text){
- document.getElementById('explainTitle').textContent=title;
- document.getElementById('explainText').textContent=text;
- document.getElementById('explainBox').classList.remove('hidden');
-}
-
-function celebrate(){
- const container=document.getElementById('stars');
- for(let i=0;i<75;i++){
-  const star=document.createElement('span');
-  star.className='star';
-  star.textContent=['★','⭐','❤️','✦'][Math.floor(Math.random()*4)];
-  star.style.left=Math.random()*100+'%';
-  star.style.animationDelay=Math.random()*1.5+'s';
-  star.style.fontSize=(18+Math.random()*22)+'px';
-  container.appendChild(star);
-  setTimeout(()=>star.remove(),4500);
- }
-}
-
-const items=[
- {emoji:'🍎',name:'انار',meaning:'شادی و فراوانی'},
- {emoji:'🍉',name:'هندوانه',meaning:'خوراکی محبوب یلدا'},
- {emoji:'🥜',name:'آجیل',meaning:'مهمان‌نوازی'},
- {emoji:'📚',name:'حافظ',meaning:'شعرخوانی و فال حافظ'},
- {emoji:'🕯️',name:'شمع',meaning:'روشنایی و امید'}
-];
-
-let selectedItem=null,matched=[],matchScore=0,matchStarted=false;
-
-function resetMatch(){
- matchStarted=true;
- selectedItem=null;
- matched=[];
- matchScore=0;
- document.getElementById('matchScore').textContent='۰';
- document.getElementById('matchFeedback').textContent='';
- const cards=document.getElementById('matchCards');
- cards.innerHTML='';
- const meanings=document.getElementById('matchMeanings');
- meanings.innerHTML='';
- items.forEach((item,i)=>{
-  const div=document.createElement('button');
-  div.className='symbol';
-  div.innerHTML='<div class="emoji">'+item.emoji+'</div><b>'+item.name+'</b>';
-  div.onclick=()=>chooseItem(i,div);
-  cards.appendChild(div);
- });
- const shuffled=[...items].map((x,i)=>({meaning:x.meaning,index:i}))
- .sort(()=>Math.random()-.5);
- shuffled.forEach(obj=>{
-  const b=document.createElement('button');
-  b.className='option';
-  b.textContent=obj.meaning;
-  b.onclick=()=>chooseMeaning(obj.index,b);
-  meanings.appendChild(b);
- });
-}
-
-function chooseItem(i,el){
- if(matched.includes(i))return;
- selectedItem=i;
- document.querySelectorAll('#matchCards .symbol').forEach(x=>x.classList.remove('selected'));
- el.classList.add('selected');
- document.getElementById('matchFeedback').textContent='حالا معنی درست را انتخاب کن.';
-}
-
-function chooseMeaning(i,el){
- if(selectedItem===null){
-  document.getElementById('matchFeedback').textContent='اول یک تصویر انتخاب کن!';
-  return;
- }
- if(matched.includes(i))return;
- if(i===selectedItem){
-  matched.push(i);
-  matchScore+=20;
-  document.getElementById('matchScore').textContent=matchScore;
-  document.querySelectorAll('#matchCards .symbol')[i].classList.add('done');
-  el.classList.add('correct');
-  el.disabled=true;
-  document.getElementById('matchFeedback').textContent='آفرین! پاسخ درست بود! 🌟';
-  celebrate();
-  selectedItem=null;
-  if(matched.length===items.length){
-   document.getElementById('matchFeedback').textContent='تبریک! همه نمادها را درست پیدا کردی! 🏆';
-  }
- }else{
-  el.classList.add('wrong');
-  document.getElementById('matchFeedback').textContent='یک بار دیگر فکر کن عزیزم! ❤️';
-  setTimeout(()=>el.classList.remove('wrong'),700);
- }
-}
-
 const questions=[
- {q:'شب یلدا در کدام فصل برگزار می‌شود؟',a:['بهار','پاییز','تابستان','زمستان'],correct:1,why:'یلدا آخرین شب پاییز و آغاز زمستان است.'},
- {q:'شب یلدا چه ویژگی‌ای دارد؟',a:['بلندترین شب سال است','کوتاه‌ترین روز سال است','اولین روز بهار است','آخرین روز تابستان است'],correct:0,why:'یلدا بلندترین شب سال در نیمکره شمالی است.'},
- {q:'کدام میوه از خوراکی‌های معروف یلداست؟',a:['موز','انار','آناناس','لیمو'],correct:1,why:'انار یکی از خوراکی‌های محبوب شب یلداست.'},
- {q:'در شب یلدا بعضی خانواده‌ها چه کتابی را می‌خوانند؟',a:['کتاب ریاضی','دیوان حافظ','کتاب علوم','کتاب ورزش'],correct:1,why:'بسیاری از خانواده‌ها در شب یلدا فال حافظ می‌گیرند.'},
- {q:'مهم‌ترین زیبایی شب یلدا چیست؟',a:['خرید زیاد','تنها ماندن','دورهمی و محبت','بازی با تلفن همراه'],correct:2,why:'یلدا فرصتی برای محبت، گفتگو و کنار هم بودن است.'},
- {q:'بعد از شب یلدا روزها چه تغییری می‌کنند؟',a:['کم‌کم بلندتر می‌شوند','همیشه کوتاه‌تر می‌شوند','تغییری نمی‌کنند','شب‌ها حذف می‌شوند'],correct:0,why:'پس از انقلاب زمستانی، طول روزها به تدریج بیشتر می‌شود.'}
+[1,"دانه برای رشد کردن به چه چیزهایی نیاز دارد؟",["آب، نور، گرما و هوا","فقط تاریکی","فقط سنگ و شن","فقط باد"],0,"گیاه برای رشد به آب، نور، گرما و هوا نیاز دارد."],
+[1,"دانه پس از فراهم شدن شرایط مناسب چه می‌کند؟",["ناپدید می‌شود","جوانه می‌زند و رشد می‌کند","به سنگ تبدیل می‌شود","برای همیشه خشک می‌ماند"],1,"دانه در شرایط مناسب جوانه می‌زند و رشد می‌کند."],
+[1,"کدام رفتار به رشد گیاه کمک می‌کند؟",["کندن ریشه","قرار دادن در تاریکی","آبیاری مناسب و نور کافی","شکستن ساقه"],2,"آب و نور کافی از نیازهای رشد گیاه هستند."],
+[1,"از داستان دانه چه درسی می‌گیریم؟",["برای رسیدن به هدف باید صبر و تلاش داشت","تلاش بی‌فایده است","نباید از گیاهان مراقبت کرد","همیشه باید ناامید بود"],0,"داستان به ما صبر، امید و تلاش را یادآوری می‌کند."],
+[1,"نعمت‌های طبیعت و امکان رشد گیاهان از نشانه‌های چیست؟",["قدرت انسان به تنهایی","قدرت و مهربانی خداوند","اتفاق و بی‌نظمی","کار جانوران"],1,"نظم طبیعت از نشانه‌های قدرت خداوند است."],
+[2,"مادر حضرت موسی(ع) نوزاد را در چه چیزی گذاشت؟",["سبد حصیری","صندوق","گهواره سنگی","کیسه پارچه‌ای"],1,"مادر حضرت موسی(ع) او را در صندوق گذاشت و به رود نیل سپرد."],
+[2,"صندوق حضرت موسی(ع) روی کدام رود حرکت کرد؟",["فرات","دجله","نیل","کارون"],2,"صندوق روی آب رود نیل حرکت کرد."],
+[2,"چه کسی از فرعون خواست کودک را نکشد؟",["آسیه","یکی از سربازان","مردم شهر","خواهر فرعون"],0,"آسیه از فرعون خواست کودک را نکشد."],
+[2,"مادر حضرت موسی در آن شرایط سخت به چه کسی اعتماد کرد؟",["فرعون","خداوند","سربازان","مردم مصر"],1,"مادر حضرت موسی با توکل به خداوند فرمان او را انجام داد."],
+[2,"پیام مهم داستان کودکی حضرت موسی چیست؟",["ناامیدی در سختی‌ها","توکل به خدا و امید داشتن","ترس از انجام کار درست","بی‌توجهی به خانواده"],1,"داستان، توکل و امید به خدا را می‌آموزد."],
+[3,"مسجد چه مکانی است؟",["محل خرید و فروش","خانه خدا و محل عبادت","محل بازی و ورزش","محل استراحت"],1,"مسجد خانه خدا و مکانی برای عبادت و یاد خداست."],
+[3,"پیامبر(ص) و یارانشان پس از هجرت در مدینه چه ساختند؟",["کاخ","مسجدالنبی","بازار بزرگ","قلعه"],1,"پیامبر و یارانشان در مدینه مسجدی ساختند که مسجدالنبی نام دارد."],
+[3,"مسجدالحرام در کدام شهر قرار دارد؟",["مدینه","مکه","نجف","مشهد"],1,"مسجدالحرام در شهر مکه قرار دارد و کعبه در آن است."],
+[3,"هنگام ورود به مسجد چگونه باید رفتار کنیم؟",["با آرامش و احترام","با دویدن و فریاد","با ایجاد مزاحمت","با ریختن زباله"],0,"مسجد مکان عبادت است و باید حرمت آن را نگه داریم."],
+[3,"کدام رفتار در مسجد درست است؟",["صحبت بلند هنگام نماز","رعایت پاکیزگی و نظم","بازی در میان نمازگزاران","مزاحمت برای دیگران"],1,"پاکیزگی، نظم و رعایت حال نمازگزاران از آداب مسجد است."],
+[4,"نام درس چهارم چیست؟",["یک نماز و ده رکوع!","حرمی با دو گنبد","دیدار دوست","کودکی بر آب"],0,"درس چهارم کتاب «یک نماز و ده رکوع!» نام دارد."],
+[4,"نماز آیات چند رکعت دارد؟",["یک رکعت","دو رکعت","سه رکعت","چهار رکعت"],1,"نماز آیات دو رکعت است."],
+[4,"در هر رکعت نماز آیات چند رکوع وجود دارد؟",["دو","سه","پنج","ده"],2,"در هر رکعت نماز آیات پنج رکوع وجود دارد."],
+[4,"نماز آیات در مجموع چند رکوع دارد؟",["پنج","هشت","ده","دوازده"],2,"دو رکعت دارد و هر رکعت پنج رکوع؛ در مجموع ده رکوع."],
+[4,"در روش آموزش‌داده‌شده در کتاب، سوره توحید در هر رکعت چگونه خوانده می‌شود؟",["کامل و بدون رکوع","به پنج قسمت تقسیم می‌شود و میان آنها رکوع انجام می‌شود","فقط یک آیه خوانده می‌شود","اصلاً خوانده نمی‌شود"],1,"در روش توضیح‌داده‌شده، سوره توحید به پنج بخش تقسیم می‌شود."],
+[5,"پیامبر(ص) درباره کسی که همسایه‌اش از آزار او در امان نیست چه فرمودند؟",["او مؤمن نیست","او ثروتمند نیست","او مسافر نیست","او بیمار است"],0,"پیامبر فرمودند: هر کس همسایه‌اش از شر او در امان نباشد، مؤمن نیست."],
+[5,"مشکل همسایه در داستان درس پنجم چه بود؟",["کمک به دیگران","سر و صدای زیاد در روز و شب","آبیاری باغچه","تمیز کردن کوچه"],1,"سر و صدای همسایه آرامش خانواده را گرفته بود."],
+[5,"اگر رفتار همسایه باعث ناراحتی ما شد، بهتر است چه کنیم؟",["توهین کنیم","با احترام و ادب موضوع را مطرح کنیم","انتقام بگیریم","وسایل او را خراب کنیم"],1,"باید با احترام و مؤدبانه خواسته خود را بیان کنیم."],
+[5,"طبق آیه درس، به کدام همسایگان باید نیکی کنیم؟",["فقط نزدیک","فقط دور","همسایگان نزدیک و دور","فقط دوستان"],2,"آیه به نیکی کردن به همسایگان نزدیک و دور سفارش می‌کند."],
+[5,"اگر همسایه بیمار یا سالمند باشد، چه رفتاری شایسته است؟",["بی‌تفاوت باشیم","در حد توان کمک کنیم و احوالش را بپرسیم","مزاحمش شویم","از او دوری کنیم"],1,"کمک و مهربانی با همسایه از نمونه‌های نیکی است."],
+[6,"حرم دارای دو گنبد در درس ششم، حرم کدام دو امام است؟",["امام علی و امام حسین(ع)","امام موسی کاظم و امام جواد(ع)","امام رضا و امام حسن(ع)","امام سجاد و امام باقر(ع)"],1,"در کاظمین حرم امام موسی کاظم(ع) و امام جواد(ع) قرار دارد."],
+[6,"حرم امام موسی کاظم(ع) و امام جواد(ع) در کدام شهر است؟",["کربلا","نجف","کاظمین","مشهد"],2,"این دو امام بزرگوار در شهر کاظمین مدفون هستند."],
+[6,"امام موسی کاظم(ع) چندمین امام شیعیان است؟",["پنجم","ششم","هفتم","هشتم"],2,"امام موسی کاظم(ع) امام هفتم شیعیان هستند."],
+[6,"لقب «کاظم» به چه معناست؟",["فروبرنده خشم","بسیار سفرکننده","دانشمند بزرگ","بخشنده باران"],0,"کاظم یعنی کسی که خشم خود را فرو می‌برد و کنترل می‌کند."],
+[6,"طبق آیه درس ششم، نیکوکاران با خشم خود چه می‌کنند؟",["آن را بر سر دیگران خالی می‌کنند","خشم خود را فرو می‌برند و دیگران را می‌بخشند","همیشه عصبانی می‌مانند","با دیگران قهر می‌کنند"],1,"آیه به فروبردن خشم و بخشیدن خطای دیگران سفارش می‌کند."],
+[7,"نام درس هفتم کتاب چیست؟",["تیمم","دیدار دوست","حرمی با دو گنبد","یک نماز و ده رکوع"],0,"درس هفتم درباره تیمم است."],
+[7,"اگر آب برای وضو پیدا نشود و شرایط تیمم وجود داشته باشد، چه می‌کنیم؟",["تیمم می‌کنیم","نماز را کنار می‌گذاریم","نماز را فراموش می‌کنیم","وضو را با نوشیدنی انجام می‌دهیم"],0,"در شرایطی که وضو ممکن نیست، با رعایت احکام مربوط تیمم می‌کنیم."],
+[7,"در آغاز تیمم، کف دست‌ها را بر چه چیزی می‌زنیم؟",["آب","چیز پاکی که تیمم بر آن صحیح است","پارچه خیس","غذا"],1,"تیمم بر چیزهای پاکی انجام می‌شود که طبق احکام، تیمم بر آنها صحیح است."],
+[7,"پس از زدن دست‌ها بر چیزی که تیمم بر آن صحیح است، کدام قسمت را مسح می‌کنیم؟",["صورت","پاها","پشت سر","لباس"],0,"یکی از مراحل تیمم، مسح صورت است."],
+[7,"در پایان تیمم، پشت کدام دست‌ها مسح می‌شود؟",["فقط دست راست","فقط دست چپ","پشت هر دو دست","هیچ‌کدام"],2,"پس از مسح صورت، پشت دست‌ها به ترتیب مسح می‌شود."],
+[8,"نام درس هشتم کتاب چیست؟",["دیدار دوست","سخنی که سه‌بار تکرار شد","تیمم","دانه‌ای که نمی‌خواست بروید"],0,"عنوان درس هشتم «دیدار دوست» است."],
+[8,"دعبل برای دیدار کدام امام به خراسان رفت؟",["امام حسین(ع)","امام رضا(ع)","امام علی(ع)","امام موسی کاظم(ع)"],1,"دعبل خزاعی برای دیدار امام رضا(ع) به خراسان رفت."],
+[8,"نام شاعر دیدارکننده امام رضا(ع) چه بود؟",["سعدی","حافظ","دعبل خزاعی","فردوسی"],2,"شاعر این درس دعبل خزاعی است."],
+[8,"امام رضا(ع) در کدام شهر به خاک سپرده شده‌اند؟",["قم","مشهد","کاظمین","نجف"],1,"حرم امام رضا(ع) در شهر مشهد قرار دارد."],
+[8,"امام رضا(ع) در پایان شعر دعبل به کدام شهر اشاره کردند؟",["توس","مکه","مدینه","کربلا"],0,"امام رضا(ع) در شعر به مرقدی در شهر توس اشاره کردند؛ توس نام قدیم مشهد است."]
 ];
-
-let quizIndex=0,quizScore=0,quizStarted=false,answered=false;
-
-function startQuiz(){
- quizStarted=true;
- quizIndex=0;
- quizScore=0;
- document.getElementById('quizScore').textContent='۰';
- showQuiz();
+let i=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function show(){
+ locked=false;let q=questions[i];
+ $("counter").textContent=`سؤال ${i+1} از ${questions.length}`;$("points").textContent=`امتیاز: ${score}`;
+ $("bar").style.width=(i/questions.length*100)+"%";$("lesson").textContent=`درس ${q[0]}`;$("question").textContent=q[1];
+ $("feedback").className="";$("feedback").textContent="";$("next").disabled=true;
+ $("next").textContent=i===questions.length-1?"دیدن نتیجه آزمون":"سؤال بعدی ←";
+ $("options").innerHTML="";
+ q[2].forEach((v,n)=>{let b=document.createElement("button");b.className="option";b.textContent=["الف) ","ب) ","ج) ","د) "][n]+v;b.onclick=()=>answer(n);$("options").appendChild(b)});
 }
-
-function showQuiz(){
- answered=false;
- const q=questions[quizIndex];
- document.getElementById('questionNumber').textContent='سؤال '+(quizIndex+1)+' از '+questions.length;
- document.getElementById('bar').style.width=(quizIndex/questions.length*100)+'%';
- document.getElementById('quizFeedback').textContent='';
- document.getElementById('nextQuestion').classList.add('hidden');
- const area=document.getElementById('questionArea');
- area.innerHTML='<div class="question"><h3>'+q.q+'</h3></div>';
- q.a.forEach((option,i)=>{
-  const b=document.createElement('button');
-  b.className='option';
-  b.textContent=option;
-  b.onclick=()=>answerQuiz(i,b);
-  area.appendChild(b);
- });
+function answer(n){
+ if(locked)return;locked=true;let q=questions[i],bs=[...$("options").children];
+ bs.forEach((b,k)=>{b.disabled=true;if(k===q[3])b.classList.add("correct");if(k===n&&n!==q[3])b.classList.add("wrong")});
+ if(n===q[3]){score++;$("feedback").className="good";$("feedback").innerHTML="<b>🌟 آفرین! پاسخ درست است.</b><br>"+q[4]}
+ else{$("feedback").className="bad";$("feedback").innerHTML="<b>❌ پاسخ درست نبود.</b><br><b>پاسخ صحیح: "+["الف) ","ب) ","ج) ","د) "][q[3]]+q[2][q[3]]+"</b><br>"+q[4]}
+ $("points").textContent=`امتیاز: ${score}`;$("next").disabled=false;
 }
-
-function answerQuiz(i,button){
- if(answered)return;
- answered=true;
- const q=questions[quizIndex];
- const buttons=document.querySelectorAll('#questionArea .option');
- buttons.forEach((b,j)=>{
-  b.disabled=true;
-  if(j===q.correct)b.classList.add('correct');
- });
- if(i===q.correct){
-  quizScore+=10;
-  document.getElementById('quizScore').textContent=quizScore;
-  document.getElementById('quizFeedback').textContent='آفرین! پاسخ درست است. 🌟 '+q.why;
-  celebrate();
- }else{
-  button.classList.add('wrong');
-  document.getElementById('quizFeedback').textContent='اشکالی ندارد! پاسخ درست: '+q.a[q.correct]+' . '+q.why;
- }
- const next=document.getElementById('nextQuestion');
- next.classList.remove('hidden');
- next.textContent=quizIndex===questions.length-1?'دیدن نتیجه نهایی 🏆':'سؤال بعدی ➡️';
-}
-
-function nextQuiz(){
- quizIndex++;
- if(quizIndex<questions.length){
-  showQuiz();
- }else{
-  document.getElementById('bar').style.width='100%';
-  document.getElementById('finalScore').textContent=quizScore+' از ۶۰';
-  go('final');
-  celebrate();
- }
-}
-</script>
-</body>
-</html>
+$("next").onclick=()=>{
+ if(!locked)return;
+ if(i<questions.length-1){i++;show();return}
+ $("quiz").style.display="none";$("result").style.display="block";$("bar").style.width="100%";
+ $("finalScore").textContent=score+" از "+questions.length;
+ $("summary").textContent=`پاسخ درست: ${score} | پاسخ نادرست: ${questions.length-score}`;
+ $("message").textContent=score>=36?"عالی بود! تو یک ستاره درخشانی! 🌟":score>=30?"آفرین! خیلی خوب تلاش کردی. ❤️":score>=20?"خوب بود؛ با مرور بیشتر بهتر می‌شوی. 🌷":"ناامید نشو؛ دوباره درس‌ها را مرور کن و تلاش کن. 💪";
+};
+show();
+</script></body></html>
